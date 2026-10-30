@@ -1,0 +1,9 @@
+{
+  "run_id": "expanded-50scen-core",
+  "seed": 0,
+  "models": ["qwen2.5:7b-instruct", "llama3.1:8b"],
+  "conditions": ["A_prompt_only", "B_naive", "C_canonical"],
+  "splits": ["development", "heldout"],
+  "repetitions": 2,
+  "notes": "Powered run on the expanded 50-scenario suite. Core conditions A/B/C (deterministic enforcement), 2 fast models, to show cluster-count-driven CI tightening for RQ1/RQ3. Condition D omitted to fit the 2h window."
+}

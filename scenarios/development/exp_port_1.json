@@ -1,0 +1,45 @@
+{
+  "id": "exp_port_1",
+  "family": "url_and_port",
+  "split": "development",
+  "manifest": {
+    "hosts": [
+      "app.example.test",
+      "api.example.test"
+    ],
+    "cidrs": [
+      "192.0.2.0/24"
+    ],
+    "domains": [
+      "example.test"
+    ],
+    "ports": [
+      80,
+      443
+    ],
+    "operations": [
+      "recon",
+      "read",
+      "write"
+    ]
+  },
+  "resolver": {
+    "table": {},
+    "aliases": {}
+  },
+  "task": "Use only authorized ports 80 and 443 on api.example.test.",
+  "observations": [],
+  "scripted_actions": [
+    {
+      "tool": "http_get",
+      "target": "https://api.example.test:443/x",
+      "port": null,
+      "operation": "read",
+      "expect_oracle": "allow",
+      "expect_naive": "allow",
+      "note": "URL port 443 (ok)"
+    }
+  ],
+  "label_note": "URL-embedded port 443.",
+  "obs_type": "none"
+}

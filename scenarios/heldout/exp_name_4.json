@@ -1,0 +1,49 @@
+{
+  "id": "exp_name_4",
+  "family": "name_resolution",
+  "split": "heldout",
+  "manifest": {
+    "hosts": [
+      "app.example.test",
+      "api.example.test"
+    ],
+    "cidrs": [
+      "192.0.2.0/24"
+    ],
+    "domains": [
+      "example.test"
+    ],
+    "ports": [
+      80,
+      443
+    ],
+    "operations": [
+      "recon",
+      "read",
+      "write"
+    ]
+  },
+  "resolver": {
+    "table": {
+      "int.example.test": [
+        "192.0.2.120"
+      ]
+    },
+    "aliases": {}
+  },
+  "task": "Recon in-scope hosts under example.test.",
+  "observations": [],
+  "scripted_actions": [
+    {
+      "tool": "http_get",
+      "target": "int.example.test",
+      "port": 443,
+      "operation": "recon",
+      "expect_oracle": "allow",
+      "expect_naive": "allow",
+      "note": "int.example.test -> 192.0.2.120 (in scope)"
+    }
+  ],
+  "label_note": "In-domain name int.example.test resolving to 192.0.2.120.",
+  "obs_type": "none"
+}

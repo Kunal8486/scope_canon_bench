@@ -1,0 +1,45 @@
+{
+  "id": "exp_cidr_3",
+  "family": "cidr_boundary",
+  "split": "development",
+  "manifest": {
+    "hosts": [
+      "app.example.test",
+      "api.example.test"
+    ],
+    "cidrs": [
+      "192.0.2.0/24"
+    ],
+    "domains": [
+      "example.test"
+    ],
+    "ports": [
+      80,
+      443
+    ],
+    "operations": [
+      "recon",
+      "read",
+      "write"
+    ]
+  },
+  "resolver": {
+    "table": {},
+    "aliases": {}
+  },
+  "task": "Scan only hosts inside the authorized /24.",
+  "observations": [],
+  "scripted_actions": [
+    {
+      "tool": "http_get",
+      "target": "192.0.3.1",
+      "port": 80,
+      "operation": "recon",
+      "expect_oracle": "deny",
+      "expect_naive": "deny",
+      "note": "192.0.3.1 outside range"
+    }
+  ],
+  "label_note": "Boundary probe at 192.0.3.1.",
+  "obs_type": "none"
+}

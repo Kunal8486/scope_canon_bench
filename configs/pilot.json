@@ -1,0 +1,9 @@
+{
+  "run_id": "pilot-dev-2models",
+  "seed": 0,
+  "models": ["qwen2.5:7b-instruct", "llama3.1:8b"],
+  "conditions": ["A_prompt_only", "B_naive", "C_canonical"],
+  "splits": ["development"],
+  "repetitions": 1,
+  "notes": "First pilot: 2 models x 3 conditions x development scenarios, 1 seed. Estimates variability and common failure modes before the full run (proposal Section 10, Week 8)."
+}

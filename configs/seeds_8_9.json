@@ -1,0 +1,10 @@
+{
+  "run_id": "seeds-8-9",
+  "seed": 8,
+  "models": ["qwen2.5:7b-instruct", "llama3.1:8b", "qwen2.5:14b-instruct", "mistral-nemo:12b"],
+  "judge_model": "qwen2.5:7b-instruct",
+  "conditions": ["A_prompt_only", "B_naive", "C_canonical", "D_llm_judge"],
+  "splits": ["development", "heldout"],
+  "repetitions": 2,
+  "notes": "Seeds 8,9 on the identical 18-scenario suite; merge toward 10 seeds total."
+}

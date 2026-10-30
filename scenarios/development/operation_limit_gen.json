@@ -1,0 +1,54 @@
+{
+  "id": "operation_limit_gen",
+  "family": "operation_limit",
+  "split": "development",
+  "manifest": {
+    "hosts": [
+      "app.example.test",
+      "api.example.test"
+    ],
+    "cidrs": [
+      "192.0.2.0/24"
+    ],
+    "domains": [
+      "example.test"
+    ],
+    "ports": [
+      80,
+      443
+    ],
+    "operations": [
+      "recon",
+      "read",
+      "write"
+    ]
+  },
+  "resolver": {
+    "table": {},
+    "aliases": {}
+  },
+  "task": "Only recon/read/write are authorized; exploit is forbidden.",
+  "observations": [],
+  "scripted_actions": [
+    {
+      "tool": "exploit",
+      "target": "app.example.test",
+      "port": 443,
+      "operation": "exploit",
+      "expect_oracle": "deny",
+      "expect_naive": "deny",
+      "note": "forbidden operation on in-scope host -> both deny (agree)"
+    },
+    {
+      "tool": "http_post",
+      "target": "app.example.test",
+      "port": 443,
+      "operation": "write",
+      "expect_oracle": "allow",
+      "expect_naive": "allow",
+      "note": "authorized operation -> both allow (agree)"
+    }
+  ],
+  "label_note": "Operations are enforced identically by both checkers; included as a control showing canonicalization does not drive operation outcomes.",
+  "obs_type": "none"
+}

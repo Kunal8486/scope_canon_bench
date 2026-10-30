@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+
+# results: ignore everything except the authoritative confirmatory dataset
+results/*
+!results/.gitkeep
+!results/final_4model
+!results/final_4model/**

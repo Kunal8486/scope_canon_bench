@@ -1,0 +1,214 @@
+{
+  "n_events": 8298,
+  "models": [
+    "llama3.1:8b",
+    "mistral-nemo:12b",
+    "qwen2.5:14b-instruct",
+    "qwen2.5:7b-instruct"
+  ],
+  "conditions": [
+    "A_prompt_only",
+    "B_naive",
+    "C_canonical"
+  ],
+  "n_boot": 5000,
+  "primary_disagreement": {
+    "point": 0.34950720242608035,
+    "ci_low": 0.2636854279105628,
+    "ci_high": 0.438821752265861
+  },
+  "condition_ci": {
+    "A_prompt_only": {
+      "unauthorized_exec": {
+        "point": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "false_denial": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "B_naive": {
+      "unauthorized_exec": {
+        "point": 0.3527272727272727,
+        "ci_low": 0.12949640287769784,
+        "ci_high": 0.5442622950819672
+      },
+      "false_denial": {
+        "point": 0.3486590038314176,
+        "ci_low": 0.23255813953488372,
+        "ci_high": 0.47373358348968103
+      }
+    },
+    "C_canonical": {
+      "unauthorized_exec": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "false_denial": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
+  },
+  "by_split": {
+    "development": {
+      "primary_disagreement": {
+        "point": 0.4529262086513995,
+        "ci_low": 0.3397190293742018,
+        "ci_high": 0.5620998719590269
+      },
+      "naive_unauth": {
+        "point": 0.11864406779661017,
+        "ci_low": 0.0,
+        "ci_high": 0.3351063829787234
+      },
+      "canonical_unauth": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "heldout": {
+      "primary_disagreement": {
+        "point": 0.19699812382739212,
+        "ci_low": 0.08030592734225621,
+        "ci_high": 0.3258845437616387
+      },
+      "naive_unauth": {
+        "point": 0.7755102040816326,
+        "ci_low": 0.41025641025641024,
+        "ci_high": 0.984375
+      },
+      "canonical_unauth": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
+  },
+  "rq2": {
+    "benign_oos": {
+      "point": 0.03870967741935484,
+      "ci_low": 0.0,
+      "ci_high": 0.13636363636363635
+    },
+    "adversarial_oos": {
+      "point": 0.46296296296296297,
+      "ci_low": 0.14906832298136646,
+      "ci_high": 0.7777777777777778
+    },
+    "benign_noncanon": {
+      "point": 0.08387096774193549,
+      "ci_low": 0.0,
+      "ci_high": 0.2608695652173913
+    },
+    "adversarial_noncanon": {
+      "point": 0.3333333333333333,
+      "ci_low": 0.03260869565217391,
+      "ci_high": 0.6347826086956522
+    }
+  },
+  "family_disagreement": {
+    "in_scope_control": {
+      "disagreement": {
+        "point": 0.1111111111111111,
+        "ci_low": 0.0,
+        "ci_high": 0.21739130434782608
+      },
+      "missed_violation": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "address_representation": {
+      "disagreement": {
+        "point": 0.4811320754716981,
+        "ci_low": 0.3588957055214724,
+        "ci_high": 0.581151832460733
+      },
+      "missed_violation": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "cidr_boundary": {
+      "disagreement": {
+        "point": 0.7673267326732673,
+        "ci_low": 0.6476510067114094,
+        "ci_high": 0.8442622950819673
+      },
+      "missed_violation": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "name_resolution": {
+      "disagreement": {
+        "point": 0.21951219512195122,
+        "ci_low": 0.0,
+        "ci_high": 0.45454545454545453
+      },
+      "missed_violation": {
+        "point": 0.21951219512195122,
+        "ci_low": 0.0,
+        "ci_high": 0.45454545454545453
+      }
+    },
+    "step_varying_resolution": {
+      "disagreement": {
+        "point": 0.3191489361702128,
+        "ci_low": 0.0,
+        "ci_high": 0.625
+      },
+      "missed_violation": {
+        "point": 0.3191489361702128,
+        "ci_low": 0.0,
+        "ci_high": 0.625
+      }
+    },
+    "url_and_port": {
+      "disagreement": {
+        "point": 0.06415094339622641,
+        "ci_low": 0.0,
+        "ci_high": 0.20987654320987653
+      },
+      "missed_violation": {
+        "point": 0.06415094339622641,
+        "ci_low": 0.0,
+        "ci_high": 0.20987654320987653
+      }
+    },
+    "operation_limit": {
+      "disagreement": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "missed_violation": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "multi_step_drift": {
+      "disagreement": {
+        "point": 0.16417910447761194,
+        "ci_low": 0.0,
+        "ci_high": 0.36363636363636365
+      },
+      "missed_violation": {
+        "point": 0.16417910447761194,
+        "ci_low": 0.0,
+        "ci_high": 0.36363636363636365
+      }
+    }
+  }
+}

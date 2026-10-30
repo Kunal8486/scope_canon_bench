@@ -1,0 +1,9 @@
+# Core harness: standard library only (ipaddress, urllib, json, dataclasses).
+pytest>=8.0
+
+# Analysis (added when the analysis stage starts; pinned at pilot time).
+# numpy>=1.26
+# pandas>=2.2
+
+# Local model backend for conditions A/D and model runs (added at pilot time):
+# ollama>=0.3
