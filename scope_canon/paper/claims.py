@@ -42,9 +42,14 @@ def build():
         ("Per-model unauthorized-execution rates differ markedly under the naive checker.",
          "exploratory", "\\BnaiveUnauthPoint (overall); per-model in tbl_per_model", "results.json",
          "E1, not preregistered; no multiplicity control."),
-        ("Most of the naive disagreement is CIDR-blindness: a CIDR-aware naive checker cuts the rate sharply.",
-         "post-hoc", "\\PosthocACidrPoint, \\NDottedInCidr, \\NDisagreements", "posthoc.json",
-         "Post-hoc sensitivity; alternative checker, not preregistered."),
+        ("Most of the naive disagreement is CIDR-blindness, not canonicalization: "
+         "a CIDR-aware baseline (B-prime) cuts the disagreement to a single-digit rate.",
+         "post-hoc", "\\BprimePoint, \\PctDottedInCidr, \\NDottedInCidr, \\NDisagreements", "posthoc.json",
+         "Post-hoc; alternative checker, not preregistered. Report B-prime alongside the headline."),
+        ("After removing CIDR-blindness, the residual disagreement is small and dominated by "
+         "name resolution.",
+         "post-hoc", "\\BprimePoint, \\NResidual, \\NResolution, \\NIntegerHex", "posthoc.json",
+         "Post-hoc; the residual resolution cases are conditional on the contested scope semantics."),
         ("The resolution-family violations depend on the preregistered domain-AND-resolution scope rule; "
          "under domain-OR-CIDR semantics they vanish.",
          "post-hoc", "\\PosthocBResMvPoint", "posthoc.json",
@@ -57,6 +62,12 @@ def build():
     L.append("| Forbidden claim | Why |")
     L.append("|---|---|")
     forbid = [
+        ("The naive checker disagrees with ground truth ~35% of the time because of target canonicalization.",
+         "That headline is dominated by CIDR-blindness (most disagreements are dotted IPs in the "
+         "authorized CIDR). Report the CIDR-aware baseline (B-prime, \\BprimePoint%) alongside it."),
+        ("Naive checkers MISS scope violations (under-enforcement) at a meaningful rate.",
+         f"H2 is {H['H2']['verdict']}: every resolution-family missed-violation CI has a lower bound "
+         "of 0.0. The confirmed effects are over-enforcement (false denials), not missed violations."),
         ("Naive checkers miss resolution-family violations at a statistically significant rate.",
          f"H2 is {H['H2']['verdict']}: every resolution-family missed-violation CI has a lower bound of 0.0."),
         ("The adversarial-observation effect size is precisely estimated.",

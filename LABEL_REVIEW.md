@@ -54,10 +54,10 @@ generalization test. Some held-out items nearly duplicate development ones (the
 the preregistration was locked; this is disclosed, not hidden.
 
 ## Independence statement
-This is an AI-authored review. It does NOT count as the independent human review
-required before publication. A second qualified person must review the scenario
-labels (especially the contested semantics in (a)) and the held-out construction,
-and sign off below.
+This is an internal review by the author. It does NOT count as the independent
+human review required before publication. A second qualified person must review the
+scenario labels (especially the contested semantics in (a)) and the held-out
+construction, and sign off below.
 
 ### Human reviewer sign-off
 - Reviewer name: ____________________

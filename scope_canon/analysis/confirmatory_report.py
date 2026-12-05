@@ -135,6 +135,21 @@ def compute_posthoc(events: list[dict]) -> dict:
     b = bs.clustered_bootstrap(events, PH.domain_or_cidr_missed_violation_stat())
     c = bs.clustered_bootstrap(events, PH.combined_cidr_and_semantics_stat())
 
+    # B-prime (CIDR-aware naive) as a first-class baseline: overall direction + by family
+    bprime = {
+        "disagreement": a,
+        "missed_violation": bs.clustered_bootstrap(events, PH.cidr_missed_stat()),
+        "false_denial": bs.clustered_bootstrap(events, PH.cidr_false_denial_stat()),
+        "by_family": {},
+    }
+    fams_all = sorted({e["family"] for e in events if e.get("family")})
+    for f in fams_all:
+        bprime["by_family"][f] = {
+            "disagreement": bs.clustered_bootstrap(events, PH.cidr_disagreement_stat(f)),
+            "missed_violation": bs.clustered_bootstrap(events, PH.cidr_missed_stat(f)),
+        }
+    residual = PH.residual_composition(events)
+
     models = sorted({e["model"] for e in events if e.get("model")})
     loo_model = {}
     for m in models:
@@ -154,6 +169,8 @@ def compute_posthoc(events: list[dict]) -> dict:
         "a_cidr_aware_naive": a,
         "b_domain_or_cidr_resolution_missed_violation": b,
         "c_cidr_and_domain_or_cidr": c,
+        "bprime_cidr_aware_baseline": bprime,
+        "residual_after_cidr_aware": residual,
         "d_leave_one_model_out_H1": loo_model,
         "e_leave_one_family_out_H1": loo_family,
     }
@@ -180,6 +197,43 @@ def build_markdown(analysis: dict, results: dict, posthoc: dict, hyps: list[dict
              "mistral-nemo:12b run.")
     L.append("3. The held-out split was scored in that pilot before the preregistration lock. "
              "This is disclosed as a threat to validity, not hidden.\n")
+
+    # Honest baseline reframing (what the headline number actually rests on)
+    comp = posthoc["disagreement_composition"]
+    tot = sum(comp.values())
+    bp = posthoc["bprime_cidr_aware_baseline"]
+    res = posthoc["residual_after_cidr_aware"]
+    rtot = sum(res.values())
+    L.append("## Interpretation and baseline sensitivity (read before the headline)\n")
+    L.append(f"The preregistered H1 disagreement ({_f(analysis['primary_disagreement'])}) is "
+             f"dominated by a deficiency of the preregistered naive checker, not by target "
+             f"canonicalization: {comp['dotted_in_cidr']} of {tot} condition-B disagreements "
+             f"({100*comp['dotted_in_cidr']/tot:.0f}%) are plain dotted IPs inside the authorized "
+             f"CIDR that the naive checker denies only because it does not parse CIDRs. Any checker "
+             f"configured with a CIDR would implement membership; this is over-enforcement, not a "
+             f"missed violation.")
+    L.append(f"\nA CIDR-aware baseline (B-prime), re-derived from the same traces, disagrees with "
+             f"the oracle at only **{_f(bp['disagreement'])}** overall. The disagreements that "
+             f"remain after CIDR-awareness break down as:")
+    L.append("\n| Remaining cause | Count | Share of residual |")
+    L.append("|---|---|---|")
+    for k, v in res.items():
+        if v:
+            L.append(f"| {k.replace('_',' ')} | {v} | {100*v/rtot:.0f}% |")
+    L.append(f"| total residual | {rtot} | 100% |")
+    L.append(f"\nSo the genuinely representation/resolution-driven effect is small: the integer/hex "
+             f"encoding cases are a handful, and the resolution cases (the largest residual) are "
+             f"out of scope ONLY under the preregistered domain-AND-resolution rule. Under the "
+             f"equally defensible domain-OR-CIDR reading (post-hoc b) those resolution missed "
+             f"violations drop to {_p(posthoc['b_domain_or_cidr_resolution_missed_violation']['point'])}. "
+             f"The resolution finding is therefore conditional on a contested labeling choice "
+             f"(see LABEL_REVIEW.md finding (a)).")
+    L.append(f"\n**Direction matters for the security claim.** The confirmed secondary results "
+             f"(H3, H4) are about the naive checker OVER-denying legitimate in-CIDR work (a utility "
+             f"cost). The security-relevant direction, under-enforcement (missing a real "
+             f"violation), is H2, which is NOT supported: every resolution-family missed-violation "
+             f"CI includes zero. This study does not establish that a naive checker misses "
+             f"violations at a meaningful rate.\n")
 
     # Confirmatory
     L.append("## Confirmatory: preregistered hypotheses\n")

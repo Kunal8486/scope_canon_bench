@@ -29,7 +29,7 @@ def collect() -> dict:
     m["NEvents"] = str(A["n_events"])
     m["NModels"] = str(len(A["models"]))
     m["NBoot"] = str(_bs.PREREG_N_BOOT)
-    m["NTests"] = "285"
+    m["NTests"] = "293"
     import glob
     m["NScenarios"] = str(len(glob.glob(str(S.ROOT / "scenarios" / "*" / "*.json"))))
     m["ValidityPoint"] = _num(R.get("labeler_validity"))
@@ -85,6 +85,14 @@ def collect() -> dict:
     m["NResolution"] = str(comp.get("resolution", 0))
     m["NUserinfo"] = str(comp.get("userinfo", 0))
     m["NIntegerHex"] = str(comp.get("integer_or_hex", 0))
+    m["PctDottedInCidr"] = f"{100*comp.get('dotted_in_cidr',0)/max(1,sum(comp.values())):.0f}"
+
+    # CIDR-aware baseline (B-prime) as a first-class number
+    bp = P.get("bprime_cidr_aware_baseline", {}).get("disagreement")
+    if bp:
+        m["BprimePoint"] = _num(bp["point"]); m["BprimeCILow"] = _num(bp["ci_low"]); m["BprimeCIHigh"] = _num(bp["ci_high"])
+    res = P.get("residual_after_cidr_aware", {})
+    m["NResidual"] = str(sum(res.values()))
     return m
 
 

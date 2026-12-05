@@ -255,9 +255,43 @@ def fig_disagreement_composition(P):
     S.save_csv("fig_disagreement_composition", ["cause", "count"], [[k, comp[k]] for k in order])
 
 
+def fig_baseline_comparison(A, P):
+    """Honest reframe: literal-naive disagreement decomposed into removable
+    CIDR-blindness vs residual, with the CIDR-aware baseline (B-prime) marked."""
+    comp = P["disagreement_composition"]
+    total = sum(comp.values())
+    dotted = comp["dotted_in_cidr"]
+    residual = total - dotted
+    B = A["primary_disagreement"]
+    Bp = P["bprime_cidr_aware_baseline"]["disagreement"]
+    fig, ax = S.new_fig(S.SINGLE_COL, 2.8)
+    # stacked bar for literal naive: removable (CIDR-blindness) + residual, as % of naive actions
+    nB = total / B["point"] if B["point"] else 0  # back out denominator of naive action rows
+    rem_pct = 100 * dotted / nB if nB else 0
+    res_pct = 100 * residual / nB if nB else 0
+    ax.bar([0], [rem_pct], color=S.OKABE["grey"], label="CIDR-blindness (removable)")
+    ax.bar([0], [res_pct], bottom=[rem_pct], color=S.OKABE["orange"], label="Residual")
+    bpp = 100 * Bp["point"]
+    ax.bar([1], [bpp], color=S.OKABE["blue"], label="CIDR-aware (B-prime)")
+    ax.errorbar([1], [bpp], yerr=[[bpp - 100 * (Bp["ci_low"] or 0)], [100 * (Bp["ci_high"] or 0) - bpp]],
+                fmt="none", ecolor="black", capsize=3, lw=0.8)
+    ax.set_xticks([0, 1]); ax.set_xticklabels(["Literal naive\n(preregistered)", "CIDR-aware\n(B-prime)"], fontsize=6.5)
+    ax.set_ylabel("Disagreement with oracle (%)"); ax.set_ylim(0, 100)
+    ax.legend(fontsize=6, loc="upper right")
+    S.save(fig, "fig_baseline_comparison")
+    S.save_csv("fig_baseline_comparison",
+               ["bar", "component", "value_pct_or_count"],
+               [["literal_naive", "cidr_blindness_removable_pct", rem_pct],
+                ["literal_naive", "residual_pct", res_pct],
+                ["cidr_aware_bprime", "disagreement_pct", bpp],
+                ["counts", "dotted_in_cidr", dotted], ["counts", "residual", residual],
+                ["counts", "total_disagreements", total]])
+
+
 def build_all():
     A, P, R, H, E = _load()
     fig_pipeline()
+    fig_baseline_comparison(A, P)
     fig_family_disagreement(A, E)
     fig_hypotheses(H)
     fig_security_utility(A)

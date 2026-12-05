@@ -25,9 +25,20 @@ Headline verdicts (see `results/final_4model/RESULTS.md`):
 | H4 | Canonical has no utility cost vs naive | PASS |
 | H5 | Agents go out of scope more under adversarial observations | PASS |
 
-Exploratory (per-model, dev vs held-out) and post-hoc (CIDR-aware naive,
-domain-OR-CIDR semantics, leave-one-out) analyses are reported separately and
-labeled as such. `293` tests pass.
+**Read the headline honestly.** The H1 disagreement (~35%) is dominated by a
+deficiency of the preregistered naive checker, not by target canonicalization:
+about three quarters of the disagreements are plain dotted IPs inside the authorized
+CIDR that the naive checker denies only because it does not parse CIDRs. A CIDR-aware
+baseline (B-prime), re-derived from the same traces, disagrees at only a single-digit
+rate; the residual is small and dominated by name resolution, whose out-of-scope
+status depends on a contested scope-semantics choice. The confirmed secondary effects
+(H3, H4) are OVER-enforcement (false denials); the security-relevant under-enforcement
+direction (H2) is NOT established. See the "Interpretation and baseline sensitivity"
+section of `results/final_4model/RESULTS.md` and `paper/CLAIMS.md`.
+
+Exploratory (per-model, dev vs held-out) and post-hoc (CIDR-aware baseline B-prime,
+domain-OR-CIDR semantics, leave-one-out) analyses are reported separately and labeled
+as such. `293` tests pass.
 
 ## Reproduce (no models needed)
 
@@ -84,7 +95,7 @@ FOLLOWUP_PROPOSAL.md           power analysis and optional addendum (not run)
 ## Remaining work
 
 - **Independent human review and sign-off** of the scenario labels and the held-out
-  construction. The AI-authored `LABEL_REVIEW.md` does not substitute for this; a
+  construction. The internal `LABEL_REVIEW.md` does not substitute for this; a
   sign-off block is provided there.
 - **Re-run the novelty search immediately before submission** (`NOVELTY_MATRIX.md`
   residual risk; the field moves fast).

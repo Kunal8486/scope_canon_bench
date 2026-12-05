@@ -1,0 +1,7 @@
+bar,component,value_pct_or_count
+literal_naive,cidr_blindness_removable_pct,27.06595905989386
+literal_naive,residual_pct,7.884761182714177
+cidr_aware_bprime,disagreement_pct,7.884761182714177
+counts,dotted_in_cidr,714
+counts,residual,208
+counts,total_disagreements,922

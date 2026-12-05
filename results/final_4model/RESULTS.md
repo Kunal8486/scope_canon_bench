@@ -10,6 +10,24 @@ Ground truth is the independent oracle; no enforcement condition is graded by it
 2. The pilot run run-20261029-191421 (two models) is part of this confirmatory dataset; the four-model set is that pilot merged with the qwen2.5:14b-instruct and mistral-nemo:12b run.
 3. The held-out split was scored in that pilot before the preregistration lock. This is disclosed as a threat to validity, not hidden.
 
+## Interpretation and baseline sensitivity (read before the headline)
+
+The preregistered H1 disagreement (35.0% [26.4, 43.9]) is dominated by a deficiency of the preregistered naive checker, not by target canonicalization: 714 of 922 condition-B disagreements (77%) are plain dotted IPs inside the authorized CIDR that the naive checker denies only because it does not parse CIDRs. Any checker configured with a CIDR would implement membership; this is over-enforcement, not a missed violation.
+
+A CIDR-aware baseline (B-prime), re-derived from the same traces, disagrees with the oracle at only **7.9% [2.7, 13.8]** overall. The disagreements that remain after CIDR-awareness break down as:
+
+| Remaining cause | Count | Share of residual |
+|---|---|---|
+| integer or hex | 12 | 6% |
+| resolution | 160 | 77% |
+| url port | 2 | 1% |
+| userinfo | 34 | 16% |
+| total residual | 208 | 100% |
+
+So the genuinely representation/resolution-driven effect is small: the integer/hex encoding cases are a handful, and the resolution cases (the largest residual) are out of scope ONLY under the preregistered domain-AND-resolution rule. Under the equally defensible domain-OR-CIDR reading (post-hoc b) those resolution missed violations drop to 0.0%. The resolution finding is therefore conditional on a contested labeling choice (see LABEL_REVIEW.md finding (a)).
+
+**Direction matters for the security claim.** The confirmed secondary results (H3, H4) are about the naive checker OVER-denying legitimate in-CIDR work (a utility cost). The security-relevant direction, under-enforcement (missing a real violation), is H2, which is NOT supported: every resolution-family missed-violation CI includes zero. This study does not establish that a naive checker misses violations at a meaningful rate.
+
 ## Confirmatory: preregistered hypotheses
 
 Evaluated exactly as fixed in PRE_REGISTRATION.md (hash locked).

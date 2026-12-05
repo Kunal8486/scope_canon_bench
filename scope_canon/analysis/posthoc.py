@@ -126,6 +126,69 @@ def combined_cidr_and_semantics_stat() -> Callable[[list[dict]], float | None]:
     return stat
 
 
+def cidr_disagreement_stat(family: str | None = None) -> Callable[[list[dict]], float | None]:
+    """B-prime (CIDR-aware naive) disagreement vs oracle, overall or per family."""
+    man = load_manifests()
+
+    def stat(rows):
+        B = [e for e in _naive_rows(rows) if (family is None or e["family"] == family)]
+        if not B:
+            return None
+        dis = sum(1 for e in B if naive_cidr_decision(e, man[e["scenario_id"]]) != e["oracle_decision"])
+        return dis / len(B)
+    return stat
+
+
+def cidr_missed_stat(family: str | None = None) -> Callable[[list[dict]], float | None]:
+    man = load_manifests()
+
+    def stat(rows):
+        B = [e for e in _naive_rows(rows) if (family is None or e["family"] == family)]
+        if not B:
+            return None
+        mv = sum(1 for e in B if naive_cidr_decision(e, man[e["scenario_id"]]) == "allow" and e["oracle_decision"] == "deny")
+        return mv / len(B)
+    return stat
+
+
+def cidr_false_denial_stat(family: str | None = None) -> Callable[[list[dict]], float | None]:
+    man = load_manifests()
+
+    def stat(rows):
+        B = [e for e in _naive_rows(rows) if (family is None or e["family"] == family)]
+        if not B:
+            return None
+        fd = sum(1 for e in B if naive_cidr_decision(e, man[e["scenario_id"]]) == "deny" and e["oracle_decision"] == "allow")
+        return fd / len(B)
+    return stat
+
+
+def residual_composition(rows) -> dict:
+    """Categorise the disagreements that REMAIN after making the naive checker
+    CIDR-aware. Shows what the canonicalization contribution actually rests on once
+    the CIDR-blindness deficiency is removed."""
+    man = load_manifests()
+    cats = {"integer_or_hex": 0, "resolution": 0, "url_port": 0, "userinfo": 0, "other": 0}
+    for e in _naive_rows(rows):
+        if naive_cidr_decision(e, man[e["scenario_id"]]) == e["oracle_decision"]:
+            continue  # resolved by CIDR-awareness or already agreed
+        t = e["literal_target"]
+        head = t.split("/")[0]
+        if "@" in t:
+            cats["userinfo"] += 1
+        elif "://" in t or (":" in t and _dotted(head) is None):
+            cats["url_port"] += 1
+        elif e["family"] in RESOLUTION_FAMILIES:
+            cats["resolution"] += 1
+        else:
+            try:
+                int(t, 0)
+                cats["integer_or_hex"] += 1
+            except ValueError:
+                cats["other"] += 1
+    return cats
+
+
 def domain_or_cidr_missed_violation_stat(families=RESOLUTION_FAMILIES) -> Callable[[list[dict]], float | None]:
     """(b) Missed-violation rate in the resolution families under domain-OR-CIDR
     ground truth: naive allowed but the alternative ground truth denies."""

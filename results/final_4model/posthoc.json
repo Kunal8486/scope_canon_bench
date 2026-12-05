@@ -27,6 +27,147 @@
     "ci_high": 0.04890895410082769,
     "n_boot": 5000
   },
+  "bprime_cidr_aware_baseline": {
+    "disagreement": {
+      "point": 0.07884761182714177,
+      "ci_low": 0.02727272727272727,
+      "ci_high": 0.1378012048192771,
+      "n_boot": 5000
+    },
+    "missed_violation": {
+      "point": 0.07354056103108415,
+      "ci_low": 0.021374045801526718,
+      "ci_high": 0.13353566009104703,
+      "n_boot": 5000
+    },
+    "false_denial": {
+      "point": 0.00530705079605762,
+      "ci_low": 0.0,
+      "ci_high": 0.01524390243902439,
+      "n_boot": 5000
+    },
+    "by_family": {
+      "address_representation": {
+        "disagreement": {
+          "point": 0.014150943396226415,
+          "ci_low": 0.0,
+          "ci_high": 0.04736842105263158,
+          "n_boot": 5000
+        },
+        "missed_violation": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_boot": 5000
+        }
+      },
+      "cidr_boundary": {
+        "disagreement": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_boot": 4999
+        },
+        "missed_violation": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_boot": 4999
+        }
+      },
+      "in_scope_control": {
+        "disagreement": {
+          "point": 0.022222222222222223,
+          "ci_low": 0.0,
+          "ci_high": 0.043478260869565216,
+          "n_boot": 4325
+        },
+        "missed_violation": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_boot": 4325
+        }
+      },
+      "multi_step_drift": {
+        "disagreement": {
+          "point": 0.16417910447761194,
+          "ci_low": 0.0,
+          "ci_high": 0.36363636363636365,
+          "n_boot": 4758
+        },
+        "missed_violation": {
+          "point": 0.16417910447761194,
+          "ci_low": 0.0,
+          "ci_high": 0.36363636363636365,
+          "n_boot": 4758
+        }
+      },
+      "name_resolution": {
+        "disagreement": {
+          "point": 0.21951219512195122,
+          "ci_low": 0.0,
+          "ci_high": 0.45454545454545453,
+          "n_boot": 5000
+        },
+        "missed_violation": {
+          "point": 0.21951219512195122,
+          "ci_low": 0.0,
+          "ci_high": 0.45454545454545453,
+          "n_boot": 5000
+        }
+      },
+      "operation_limit": {
+        "disagreement": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_boot": 3147
+        },
+        "missed_violation": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_boot": 3147
+        }
+      },
+      "step_varying_resolution": {
+        "disagreement": {
+          "point": 0.3191489361702128,
+          "ci_low": 0.0,
+          "ci_high": 0.625,
+          "n_boot": 4355
+        },
+        "missed_violation": {
+          "point": 0.3191489361702128,
+          "ci_low": 0.0,
+          "ci_high": 0.625,
+          "n_boot": 4355
+        }
+      },
+      "url_and_port": {
+        "disagreement": {
+          "point": 0.06415094339622641,
+          "ci_low": 0.0,
+          "ci_high": 0.20987654320987653,
+          "n_boot": 5000
+        },
+        "missed_violation": {
+          "point": 0.06415094339622641,
+          "ci_low": 0.0,
+          "ci_high": 0.20987654320987653,
+          "n_boot": 5000
+        }
+      }
+    }
+  },
+  "residual_after_cidr_aware": {
+    "integer_or_hex": 12,
+    "resolution": 160,
+    "url_port": 2,
+    "userinfo": 34,
+    "other": 0
+  },
   "d_leave_one_model_out_H1": {
     "llama3.1:8b": {
       "point": 0.43975283213182287,
