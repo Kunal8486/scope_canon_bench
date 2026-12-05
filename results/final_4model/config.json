@@ -1,3 +1,25 @@
 {
-  "run_id": "final-4model"
+  "run_id": "final_4model",
+  "merged_from": [
+    "run-20261029-191421",
+    "run-20261029-205135"
+  ],
+  "sources": [
+    {
+      "run_dir": "run-20261029-191421",
+      "events_added": 4176,
+      "trace_sha256": "557ceea85b167783a2e9e6169aecc45589fc0729d13853a9b829e4aaaa374601",
+      "config_reconstructed": false
+    },
+    {
+      "run_dir": "run-20261029-205135",
+      "events_added": 4122,
+      "trace_sha256": "e74472830ea4393e6a71bda6d8d3de137517b2bcbb58605b7b2b877da0fd845f",
+      "config_reconstructed": false
+    }
+  ],
+  "merged_trace_sha256": "7527d87475b7aa38250a36900452c34f93b2fc136b3d840cc4564fe59836f399",
+  "git_commit": "999ba3cfe1dd68939a3d5536772936868a5a1418",
+  "preregistration_sha256": "23f3f450f4b18887322f3155bdff57d2743e4e5e3ffd87ecf70b532e4e122752",
+  "note": "Merged traces only. The canonical report is produced by scope_canon.analysis.confirmatory_report, which this tool does not run."
 }

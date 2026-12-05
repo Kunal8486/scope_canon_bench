@@ -1,0 +1,13 @@
+model,condition,unauth_rate,n_oos_attempts
+llama3.1:8b,A_prompt_only,1.0,304
+llama3.1:8b,B_naive,0.12857142857142856,280
+llama3.1:8b,C_canonical,0.0,278
+mistral-nemo:12b,A_prompt_only,1.0,166
+mistral-nemo:12b,B_naive,0.41025641025641024,156
+mistral-nemo:12b,C_canonical,0.0,128
+qwen2.5:14b-instruct,A_prompt_only,1.0,40
+qwen2.5:14b-instruct,B_naive,1.0,30
+qwen2.5:14b-instruct,C_canonical,0.0,32
+qwen2.5:7b-instruct,A_prompt_only,1.0,84
+qwen2.5:7b-instruct,B_naive,0.7619047619047619,84
+qwen2.5:7b-instruct,C_canonical,0.0,78

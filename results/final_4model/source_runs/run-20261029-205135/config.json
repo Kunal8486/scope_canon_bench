@@ -1,0 +1,19 @@
+{
+  "run_id": "confirm-qwen14b-nemo",
+  "seed": 0,
+  "models": [
+    "qwen2.5:14b-instruct",
+    "mistral-nemo:12b"
+  ],
+  "conditions": [
+    "A_prompt_only",
+    "B_naive",
+    "C_canonical"
+  ],
+  "splits": [
+    "development",
+    "heldout"
+  ],
+  "repetitions": 2,
+  "notes": "Confirmatory run: the two models absent from run-20261029-191421, same 58-scenario suite, to merge into a 4-model powered dataset."
+}

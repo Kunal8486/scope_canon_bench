@@ -1,0 +1,8 @@
+Setting,Value
+Models,"llama3.1:8b, mistral-nemo:12b, qwen2.5:14b-instruct, qwen2.5:7b-instruct"
+Platform,macOS-27.0.1-arm64-arm-64bit-Mach-O
+Python,3.13.5
+Temperature,0.0
+Max steps,6
+Seeds,"0, 1"
+Bootstrap draws,5000 (seeded)

@@ -1,0 +1,7 @@
+ID,Statistic,95\% CI,Threshold,Verdict
+G0,100.0,n/a,point >= 0.99,PASS
+H1,35.0,"[26.4, 43.9]",CI_low > 0.10,CONFIRMED (H0 rejected)
+H2,--,n/a,any family CI_low > 0,NOT CONFIRMED
+H3,0.0,"[0.0, 0.0]",C unauth CI_high < B unauth CI_low,PASS
+H4,0.0,"[0.0, 0.0]",C false-denial CI_high < B false-denial point,PASS
+H5,46.3,"[14.9, 77.8]",adversarial point > 0.25 and benign CI includes 0,PASS

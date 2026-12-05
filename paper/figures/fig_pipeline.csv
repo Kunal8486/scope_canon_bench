@@ -1,0 +1,6 @@
+stage
+Scenario + manifest
+Agent (local LLM)
+Gate A / B / C
+Mock execution
+State ledger + trace

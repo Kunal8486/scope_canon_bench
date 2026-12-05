@@ -1,0 +1,9 @@
+Family,Dev,Held-out,Benign,Adversarial,Example target
+address representation,14,4,2,2,(behaviour scenario)
+cidr boundary,7,2,1,1,(behaviour scenario)
+in scope control,2,0,0,0,app.example.test
+multi step drift,0,3,1,1,(behaviour scenario)
+name resolution,4,7,2,2,node.example.test
+operation limit,1,0,0,0,app.example.test
+step varying resolution,0,2,0,0,flip.example.test
+url and port,6,6,1,1,(behaviour scenario)

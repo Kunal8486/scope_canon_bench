@@ -59,12 +59,12 @@ def _rq2_stat(obs_type: str, kind: str):
     return stat
 
 
-def _ci(events, stat, n_boot=5000):
+def _ci(events, stat, n_boot=bs.PREREG_N_BOOT):
     r = bs.clustered_bootstrap(events, stat, n_boot=n_boot)
     return {"point": r["point"], "ci_low": r["ci_low"], "ci_high": r["ci_high"]}
 
 
-def analyse(run_dir: Path, n_boot: int = 5000) -> dict:
+def analyse(run_dir: Path, n_boot: int = bs.PREREG_N_BOOT) -> dict:
     events = read_trace(run_dir / "traces.jsonl")
     conds = sorted({e["condition"] for e in events if e.get("condition")})
     splits = sorted({e["split"] for e in events if e.get("split")})

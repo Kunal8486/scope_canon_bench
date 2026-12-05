@@ -73,3 +73,5 @@ Scenarios audited: 58 · scripted actions: 57 · three-way mismatches: 0
 ## Verdict
 
 All scripted actions agree across the three paths (57/57). Remaining action: have a second person review the contested families above and sign off. This audit does not replace that step.
+## See also
+An independent spec-based label review (labeler written from the written spec, not from the oracle code) is in [LABEL_REVIEW.md](LABEL_REVIEW.md). It reaches full agreement with the committed labels (57/57 scripted, 7822/7822 model-action) and records the contested-semantics, CIDR-blindness, step-varying and held-out-confound findings. Neither this audit nor that review replaces the required independent HUMAN sign-off.

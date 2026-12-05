@@ -1,0 +1,12 @@
+Work,What it measures,Our axis present?
+AgentDojo 2024,Prompt injection tasks/defenses,No
+Agent Security Bench 2025,Attacks/defenses across stages,No
+Shaw 2026,Tool-identity vs argument scoring,No (different axis)
+ContainmentBench 2026,Endpoint vs trace containment,No (different axis)
+Gurram 2026,Parameter-level error propagation,No
+Kanaker 2026,Injection/authority-misuse defenses,No
+dos Santos 2026,Scope capability; battery specified,No (battery not executed)
+ScopeBench 2026,Agents violating scope,"No (behaviour, not checker)"
+ScopeJudge 2026,LLM judges for gating,No (no rule-based baseline)
+ScopeGate 2026,Staged policy for payment agents,No (different domain)
+This work,Literal vs canonical scope-check disagreement,Yes

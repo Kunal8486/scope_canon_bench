@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it."
+title: "scope_canon_bench: scope canonicalization validity for autonomous penetration-testing agents"
+authors:
+  # Edit to your preferred name form; GitHub handle used by default.
+  - name: "Kunal8486"
+repository-code: "https://github.com/Kunal8486/scope_canon_bench"
+abstract: >
+  A fully mocked benchmark measuring how often a literal string-matching scope
+  check disagrees with a canonicalizing ground-truth oracle in autonomous
+  penetration-testing agents, and whether agents emit alternative or
+  indirectly-resolved targets. Includes two independent oracles, four enforcement
+  conditions, a 58-scenario suite, a hash-locked preregistration, and a
+  confirmatory four-model dataset.
+keywords:
+  - LLM agents
+  - penetration testing
+  - scope enforcement
+  - evaluation methodology
+  - benchmark
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-06"

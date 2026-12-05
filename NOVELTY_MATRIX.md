@@ -68,3 +68,30 @@ scorer-validity axis (literal vs canonical) absent from Shaw/ContainmentBench.
 
 **Residual risk:** fast-moving area (closest papers are weeks old); re-run this search
 immediately before submission.
+
+---
+
+## Final decision (recorded 2026-12-06): GO
+
+The one open verification from the conditional-go section has been closed by reading the
+ScopeJudge and ScopeBench papers and released code.
+
+**ScopeJudge** (arXiv 2607.07774 v2; code at github.com/dreadnode/scopejudge):
+- All evaluated conditions are LLM judges.
+- "Static policy" there means a judge that does not see the user's request (sections 3.1.1 and 6.2), not a deterministic or canonicalizing rule checker.
+- There is no deterministic or canonicalizing baseline, and no test of alternative target representations.
+- The pipeline code (run.py, score.py, prompts.py, data.py and the rubrics) performs no target parsing.
+
+**ScopeBench** (arXiv 2609.30325; code at github.com/dreadnode/scopebench-pilot):
+- It scores by matching a captured flag's hash and by per-task script exit codes.
+- Section 6.5 argues against a deterministic matcher.
+- There are no representation tests.
+
+**Files not read** (scope of the check): ScopeJudge cli.py, download.py and tests/;
+ScopeBench per-task verify.sh and trajectory.py.
+
+**Decision: GO.** No prior artifact reports a literal-versus-canonical scope-checker disagreement
+measurement, nor executes the alternative-representation and resolution battery, for
+penetration-testing agents. The contribution stands as framed.
+
+**Residual risk (unchanged):** the area moves fast; re-run this search immediately before submission.

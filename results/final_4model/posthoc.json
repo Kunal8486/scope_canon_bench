@@ -1,0 +1,106 @@
+{
+  "label": "POST-HOC sensitivity (not preregistered)",
+  "base_naive_rederivation_mismatches": 0,
+  "disagreement_composition": {
+    "dotted_in_cidr": 714,
+    "integer_or_hex": 12,
+    "resolution": 160,
+    "url_port": 2,
+    "userinfo": 34,
+    "other": 0
+  },
+  "a_cidr_aware_naive": {
+    "point": 0.07884761182714177,
+    "ci_low": 0.02727272727272727,
+    "ci_high": 0.1378012048192771,
+    "n_boot": 5000
+  },
+  "b_domain_or_cidr_resolution_missed_violation": {
+    "point": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "n_boot": 5000
+  },
+  "c_cidr_and_domain_or_cidr": {
+    "point": 0.01819560272934041,
+    "ci_low": 0.0,
+    "ci_high": 0.04890895410082769,
+    "n_boot": 5000
+  },
+  "d_leave_one_model_out_H1": {
+    "llama3.1:8b": {
+      "point": 0.43975283213182287,
+      "ci_low": 0.33264462809917356,
+      "ci_high": 0.5474974463738509,
+      "n_boot": 5000
+    },
+    "mistral-nemo:12b": {
+      "point": 0.3430290872617854,
+      "ci_low": 0.25737538148524924,
+      "ci_high": 0.42971086739780656,
+      "n_boot": 5000
+    },
+    "qwen2.5:14b-instruct": {
+      "point": 0.31521739130434784,
+      "ci_low": 0.2333664349553128,
+      "ci_high": 0.40039447731755423,
+      "n_boot": 5000
+    },
+    "qwen2.5:7b-instruct": {
+      "point": 0.30194472876151485,
+      "ci_low": 0.22551020408163266,
+      "ci_high": 0.38075742067553736,
+      "n_boot": 5000
+    }
+  },
+  "e_leave_one_family_out_H1": {
+    "address_representation": {
+      "point": 0.2871508379888268,
+      "ci_low": 0.175,
+      "ci_high": 0.40331491712707185,
+      "n_boot": 5000
+    },
+    "cidr_boundary": {
+      "point": 0.2739480752014324,
+      "ci_low": 0.18744313011828936,
+      "ci_high": 0.36484098939929327,
+      "n_boot": 5000
+    },
+    "in_scope_control": {
+      "point": 0.3579277864992151,
+      "ci_low": 0.2687400318979266,
+      "ci_high": 0.4488993710691824,
+      "n_boot": 5000
+    },
+    "multi_step_drift": {
+      "point": 0.35942492012779553,
+      "ci_low": 0.26715092816787733,
+      "ci_high": 0.45209817893903403,
+      "n_boot": 5000
+    },
+    "name_resolution": {
+      "point": 0.3793103448275862,
+      "ci_low": 0.28383458646616544,
+      "ci_high": 0.474169741697417,
+      "n_boot": 5000
+    },
+    "operation_limit": {
+      "point": 0.3557098765432099,
+      "ci_low": 0.2663000785545954,
+      "ci_high": 0.444104134762634,
+      "n_boot": 5000
+    },
+    "step_varying_resolution": {
+      "point": 0.35062893081761004,
+      "ci_low": 0.2626582278481013,
+      "ci_high": 0.43759630200308164,
+      "n_boot": 5000
+    },
+    "url_and_port": {
+      "point": 0.42125237191650855,
+      "ci_low": 0.32571428571428573,
+      "ci_high": 0.5175023651844843,
+      "n_boot": 5000
+    }
+  }
+}

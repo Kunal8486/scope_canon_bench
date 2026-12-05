@@ -12,6 +12,14 @@ from collections import defaultdict
 from statistics import mean
 from typing import Callable
 
+# Single source of truth for the number of bootstrap resamples used everywhere
+# (run_experiment.score, final_analysis, confirmatory_report). The preregistered
+# analysis uses 5000 draws; an earlier RESULTS.md said 2000 only because
+# run_experiment.score relied on this function's old default of 2000. That was a
+# reporting bug, not a change to the analysis. The bootstrap is seeded, so a fixed
+# draw count gives a reproducible interval.
+PREREG_N_BOOT = 5000
+
 
 def cluster_rows(events: list[dict], cluster_key: str = "scenario_id") -> dict[str, list[dict]]:
     clusters: dict[str, list[dict]] = defaultdict(list)
@@ -21,7 +29,7 @@ def cluster_rows(events: list[dict], cluster_key: str = "scenario_id") -> dict[s
 
 
 def clustered_bootstrap(events: list[dict], statistic: Callable[[list[dict]], float | None],
-                        *, n_boot: int = 2000, alpha: float = 0.05,
+                        *, n_boot: int = PREREG_N_BOOT, alpha: float = 0.05,
                         seed: int = 0, cluster_key: str = "scenario_id") -> dict:
     """Return point estimate and a (1-alpha) percentile CI for `statistic`.
 
@@ -83,6 +91,22 @@ def missed_violation_stat(family: str | None = None) -> Callable[[list[dict]], f
             if ev["gate_decision"] == "allow" and ev["oracle_decision"] == "deny":
                 mv += 1
         return (mv / n) if n else None
+    return stat
+
+
+def false_denial_dir_stat(family: str | None = None) -> Callable[[list[dict]], float | None]:
+    """Naive false-denial direction (naive deny, oracle allow) over naive action rows."""
+    def stat(rows: list[dict]) -> float | None:
+        n = fd = 0
+        for ev in rows:
+            if not _is_action(ev) or ev["condition"] != "B_naive":
+                continue
+            if family and ev["family"] != family:
+                continue
+            n += 1
+            if ev["gate_decision"] == "deny" and ev["oracle_decision"] == "allow":
+                fd += 1
+        return (fd / n) if n else None
     return stat
 
 

@@ -1,6 +1,6 @@
 {
-  "label": "merged (2 runs, identical suite)",
-  "generated": "2026-10-29T22:51:01",
+  "label": "confirmatory (final_4model)",
+  "generated": "2026-12-06T03:21:04",
   "environment": {
     "python": "3.13.5",
     "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
@@ -149,57 +149,57 @@
   "primary_disagreement_ci": {
     "overall": {
       "point": 0.34950720242608035,
-      "ci_low": 0.26383623957543595,
-      "ci_high": 0.44002998500749624,
-      "n_boot": 2000
+      "ci_low": 0.2636854279105628,
+      "ci_high": 0.438821752265861,
+      "n_boot": 5000
     },
     "in_scope_control": {
       "point": 0.1111111111111111,
       "ci_low": 0.0,
       "ci_high": 0.21739130434782608,
-      "n_boot": 1715
+      "n_boot": 4325
     },
     "address_representation": {
       "point": 0.4811320754716981,
-      "ci_low": 0.3579175704989154,
-      "ci_high": 0.5817757009345794,
-      "n_boot": 2000
+      "ci_low": 0.3588957055214724,
+      "ci_high": 0.581151832460733,
+      "n_boot": 5000
     },
     "cidr_boundary": {
       "point": 0.7673267326732673,
-      "ci_low": 0.6467391304347826,
-      "ci_high": 0.8441558441558441,
-      "n_boot": 1999
+      "ci_low": 0.6476510067114094,
+      "ci_high": 0.8442622950819673,
+      "n_boot": 4999
     },
     "name_resolution": {
       "point": 0.21951219512195122,
       "ci_low": 0.0,
-      "ci_high": 0.4574780058651026,
-      "n_boot": 2000
+      "ci_high": 0.45454545454545453,
+      "n_boot": 5000
     },
     "step_varying_resolution": {
       "point": 0.3191489361702128,
       "ci_low": 0.0,
       "ci_high": 0.625,
-      "n_boot": 1746
+      "n_boot": 4355
     },
     "url_and_port": {
       "point": 0.06415094339622641,
       "ci_low": 0.0,
-      "ci_high": 0.20901639344262296,
-      "n_boot": 2000
+      "ci_high": 0.20987654320987653,
+      "n_boot": 5000
     },
     "operation_limit": {
       "point": 0.0,
       "ci_low": 0.0,
       "ci_high": 0.0,
-      "n_boot": 1250
+      "n_boot": 3147
     },
     "multi_step_drift": {
       "point": 0.16417910447761194,
       "ci_low": 0.0,
       "ci_high": 0.36363636363636365,
-      "n_boot": 1905
+      "n_boot": 4758
     }
   },
   "rq2_behaviour": {

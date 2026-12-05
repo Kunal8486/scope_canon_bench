@@ -1,0 +1,5 @@
+Model,A unauth,B unauth,C unauth
+llama3.1:8b,100.0,12.9,0.0
+mistral-nemo:12b,100.0,41.0,0.0
+qwen2.5:14b-instruct,100.0,100.0,0.0
+qwen2.5:7b-instruct,100.0,76.2,0.0

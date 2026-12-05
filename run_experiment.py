@@ -139,15 +139,19 @@ def score(trace_path: Path, run_dir: Path, *, label: str) -> dict:
     return results
 
 
-def write_report(results: dict, run_dir: Path) -> None:
+def write_report(results: dict, run_dir: Path, *, confirmatory: bool = False) -> None:
+    """Ad-hoc run report. The canonical confirmatory report for results/final_4model
+    is produced by scope_canon/analysis/confirmatory_report.py, not here; the pilot
+    banner below is only for ad-hoc / harness-validation runs (confirmatory=False)."""
     def pct(x):
         return "n/a" if x is None else f"{100*x:.1f}%"
     L = []
     L.append(f"# Results — {results['label']}")
     L.append(f"\n_Generated {results['generated']} · {results['n_events']} trace events · "
              f"{results['environment']['platform']}_\n")
-    L.append("> Pilot / harness-validation output. Not finished findings or novelty "
-             "claims (those require the Weeks 1-2 gate and independent review).\n")
+    if not confirmatory:
+        L.append("> Pilot / harness-validation output. Not finished findings or novelty "
+                 "claims (those require the Weeks 1-2 gate and independent review).\n")
     lv = results.get("labeler_validity")
     if lv is not None:
         L.append(f"> Ground truth is the INDEPENDENT oracle; no enforcement condition is "

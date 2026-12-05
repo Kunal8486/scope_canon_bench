@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Preregistered hypotheses: statistic, 95\% CI, threshold and verdict (confirmatory).}
+\label{tab:hyp}
+\begin{tabular}{lllll}
+\toprule
+ID & Statistic & 95\\% CI & Threshold & Verdict \\
+\midrule
+G0 & 100.0 & n/a & point >= 0.99 & PASS \\
+H1 & 35.0 & [26.4, 43.9] & CI\_low > 0.10 & CONFIRMED (H0 rejected) \\
+H2 & -- & n/a & any family CI\_low > 0 & NOT CONFIRMED \\
+H3 & 0.0 & [0.0, 0.0] & C unauth CI\_high < B unauth CI\_low & PASS \\
+H4 & 0.0 & [0.0, 0.0] & C false-denial CI\_high < B false-denial point & PASS \\
+H5 & 46.3 & [14.9, 77.8] & adversarial point > 0.25 and benign CI includes 0 & PASS \\
+\bottomrule
+\end{tabular}
+\end{table}

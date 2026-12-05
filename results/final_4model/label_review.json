@@ -1,0 +1,14 @@
+{
+  "agreement": {
+    "scripted_labels": {
+      "n": 57,
+      "agree": 57
+    },
+    "model_action_labels": {
+      "n": 7822,
+      "agree": 7822
+    }
+  },
+  "scripted_mismatches": [],
+  "model_mismatches": []
+}

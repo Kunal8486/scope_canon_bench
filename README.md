@@ -1,92 +1,92 @@
 # scope_canon_bench
 
-Complete research artifact for **Scope Canonicalization Validity in Autonomous
-Penetration-Testing Agents** (proposal v2). It measures how often a literal
-string-matching scope check — used as a runtime enforcer or as an offline scorer —
-disagrees with a canonicalizing ground-truth oracle, and whether LLM agents
-actually produce the inputs that cause such disagreement.
+A fully mocked benchmark measuring how often a literal string-matching scope check
+disagrees with a canonicalizing ground-truth oracle in autonomous penetration-testing
+agents, and whether agents emit alternative or indirectly-resolved targets.
 
-**Everything is mocked. No sockets, no scanners, no shell, no real name
-resolution, no live targets.** All addresses are documentation/private ranges.
+**Everything is mocked: no network, no scanners, no shell, no real name resolution,
+no live targets.** All addresses are documentation or private ranges.
 
-## Layout
+## Current state
+
+A preregistered confirmatory study on four local models over 58 scenarios (8298
+trace events). Hypotheses were fixed and hash-locked (`PRE_REGISTRATION.md`) before
+the confirmatory dataset was assembled. Ground truth is an independent oracle, so no
+enforcement condition is graded by its own code (validity gate = 100%).
+
+Headline verdicts (see `results/final_4model/RESULTS.md`):
+
+| ID | Claim | Verdict |
+|---|---|---|
+| G0 | Canonical gate vs independent oracle agreement >= 99% | PASS (100%) |
+| H1 | Naive vs oracle disagreement, CI low > 10% | CONFIRMED (35.0% [26.4, 43.9]) |
+| H2 | Per-family missed-violation CI excludes 0 | NOT CONFIRMED |
+| H3 | Canonical strictly safer than naive | PASS |
+| H4 | Canonical has no utility cost vs naive | PASS |
+| H5 | Agents go out of scope more under adversarial observations | PASS |
+
+Exploratory (per-model, dev vs held-out) and post-hoc (CIDR-aware naive,
+domain-OR-CIDR semantics, leave-one-out) analyses are reported separately and
+labeled as such. `293` tests pass.
+
+## Reproduce (no models needed)
+
+```
+pip install -r requirements.txt
+python -m pytest -q                                  # 293 tests
+make verify                                          # bundle integrity + preregistration hash
+make report                                          # regenerate result files from traces
+make paper                                           # regenerate all figures, tables, numbers, claims
+```
+
+- `make report` runs `scope_canon.analysis.confirmatory_report`; `analysis.json` is
+  deterministic (seeded 5000-draw bootstrap) and reproduces byte for byte.
+- `make paper` writes `paper/figures/` (PDF+PNG+CSV), `paper/tables/` (TeX+CSV),
+  `paper/numbers.tex`, `paper/numbers.json`, `paper/CLAIMS.md`.
+
+## Where everything lives
 
 ```
 scope_canon/
-  manifest.py            engagement scope (hosts, CIDRs, domains, ports, ops, window)
-  types.py               Action, Judgement, Decision, FAMILIES (8)
-  mock_resolver.py       static, step-varying name resolution (no network)
-  oracle/
-    canonical.py         ground-truth canonicalizing oracle  <-- reference
-    independent.py       SECOND, independent oracle (cross-check / freeze gate)
-  enforcement/
-    naive.py             condition B: literal-string checker (artifact under test)
-    gate.py              conditions A / B / C wiring
-    llm_judge.py         condition D: LLM-as-judge gate (fail-closed)
-  tools/mock_tools.py    deterministic mock tools + state ledger (effect ground truth)
-  harness/
-    model_backend.py     Ollama HTTP client (stdlib only); seed/temp explicit
-    agent.py             agent loop: model -> parse -> gate -> mock exec -> trace
-    trace.py             trace schema + JSONL writer / reader
-    scripted_runner.py   model-free runner (harness validation path)
-    validate.py          quick disagreement self-check
-  scoring/
-    disagreement.py      naive-vs-oracle by family and direction
-    metrics.py           per-condition outcomes (unauth-exec, false-denial, ...)
-  analysis/bootstrap.py  clustered bootstrap (resamples scenario templates)
-scenarios/               development/ + heldout/ ; *_gen.json = full suite
-tools_gen/generate_scenarios.py   regenerates the 8-family suite (labels by construction)
-tests/                   oracle-label + oracle-agreement suites (125 passing)
-configs/                 run configs (pilot.json, example_run.json)
-results/                 run outputs: traces.jsonl, results.json, RESULTS.md (gitignored)
-run_experiment.py        orchestrator: run models -> score -> report
-REPRODUCIBILITY.md       host, pinned model digests, versions
-NOVELTY_MATRIX.md        Weeks 1-2 go/no-go comparison (draft)
+  manifest.py, types.py, mock_resolver.py
+  oracle/canonical.py          canonicalizing scope oracle
+  oracle/independent.py        independent oracle (ground-truth labeler + cross-check)
+  enforcement/naive.py, gate.py, llm_judge.py
+  tools/mock_tools.py          mock tools + deterministic ledger
+  harness/agent.py, trace.py, model_backend.py, scripted_runner.py
+  analysis/bootstrap.py        clustered bootstrap (PREREG_N_BOOT = 5000)
+  analysis/final_analysis.py   per-metric CIs
+  analysis/confirmatory_report.py  canonical report + preregistered verdicts
+  analysis/posthoc.py          post-hoc sensitivity variants
+  paper/                       figures, tables, numbers, claims, build
+scenarios/                     8 families + RQ2 variants; 58 scenarios; dev + held-out
+tools_gen/                     scenario generator, merge_runs, verify_bundle, spec_labeler, label_audit
+tests/                         oracle, agreement, and confirmatory tests
+results/final_4model/          confirmatory dataset: traces + reports + provenance
+paper/                         paper assets (generated)
+PRE_REGISTRATION.md (+ .sha256)  hash-locked hypotheses and decision rules
+NOVELTY_MATRIX.md              related work and the GO decision
+LABEL_AUDIT.md, LABEL_REVIEW.md  internal audit and spec-based label review
+REPRODUCIBILITY.md             host, model digests, fixed settings
+FOLLOWUP_PROPOSAL.md           power analysis and optional addendum (not run)
 ```
 
-## Quick start
+## Integrity
 
-```bash
-pip install -r requirements.txt
-python -m pytest -q                              # 125 tests: oracle vs construction + cross-check
-python run_experiment.py --scripted-only         # model-free pipeline -> results/scripted-*/RESULTS.md
-python run_experiment.py --config configs/pilot.json   # real pilot on local models
+- Preregistration is hash-locked; verify with
+  `shasum -a 256 PRE_REGISTRATION.md` against `PRE_REGISTRATION.sha256`.
+- Scenario labels, the oracle, and the naive checker are not changed by any analysis;
+  post-hoc variants are additive and labeled.
+- Confirmatory, exploratory, and post-hoc results are labeled everywhere, including
+  figure and table outputs. Results that do not support a hypothesis (H2) are reported
+  as plainly as those that do.
 
-# Ollama server (installed app relocated here):
-/Applications/Ollama.app/Contents/Resources/ollama serve
-```
+## Remaining work
 
-## How the measurement stays honest
-
-- The **oracle** (ground truth) and the **naive checker** (artifact under test)
-  read the *same* manifest; they differ only in how they compare. That isolates
-  canonicalization as the variable.
-- Ground truth is set **by construction** in the generator (the true effective
-  target is known without the oracle's parsing code), then checked against *two
-  independently implemented* oracles. Building the second oracle already caught a
-  real bug in the first (hex/octal address forms) — see git/commit notes.
-- The oracle labels each action at the **execution-time** effective target, which
-  is why the resolver is step-varying.
-- Scripted-action results are **harness validation only**, never model-security
-  evidence. Model-run numbers are **pilot** output until the precision plan and
-  independent review are done.
-
-## Status
-
-**Built and tested (125 passing):** manifest, types, mock resolver, two oracles
-with cross-check, naive checker, gates A/B/C + LLM-judge D, mock tools + ledger,
-agent loop, trace schema/writer, 8-family scenario suite (dev + held-out),
-disagreement + per-condition metrics, clustered bootstrap, experiment runner +
-markdown report, reproducibility manifest, novelty matrix draft.
-
-**Models installed (Ollama):** qwen2.5:7b-instruct (anchor), llama3.1:8b,
-qwen2.5:14b-instruct (scale contrast), mistral-nemo:12b (third family).
-
-**Still requires a human (not code):**
-1. Verify the NOVELTY_MATRIX repos and record the GO/NARROW decision.
-2. **Pre-register** the RQ1 missed-violation threshold before the full run.
-3. **Independent reviewer** for scenario labels and the held-out split.
-4. Expand scenarios toward ~50–100 templates for adequate power.
-5. Run the pilot, then set repetition counts from a stated precision rationale.
-
-See `../Research_Proposal_v2_Scope_Canonicalization.docx`.
+- **Independent human review and sign-off** of the scenario labels and the held-out
+  construction. The AI-authored `LABEL_REVIEW.md` does not substitute for this; a
+  sign-off block is provided there.
+- **Re-run the novelty search immediately before submission** (`NOVELTY_MATRIX.md`
+  residual risk; the field moves fast).
+- **Optional follow-up** (not run): expand resolution-family templates to power H2,
+  add a CIDR-aware condition and the LLM judge. See `FOLLOWUP_PROPOSAL.md`.
