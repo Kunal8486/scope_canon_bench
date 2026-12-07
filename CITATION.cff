@@ -2,8 +2,9 @@ cff-version: 1.2.0
 message: "If you use this benchmark, please cite it."
 title: "scope_canon_bench: scope canonicalization validity for autonomous penetration-testing agents"
 authors:
-  # Edit to your preferred name form; GitHub handle used by default.
-  - name: "Kunal8486"
+  - family-names: "Kumar"
+    given-names: "Kunal"
+    email: "me@kunalkumar.co.in"
 repository-code: "https://github.com/Kunal8486/scope_canon_bench"
 abstract: >
   A fully mocked benchmark measuring how often a literal string-matching scope
