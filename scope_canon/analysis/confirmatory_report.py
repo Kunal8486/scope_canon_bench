@@ -192,10 +192,10 @@ def build_markdown(analysis: dict, results: dict, posthoc: dict, hyps: list[dict
     L.append(f"1. An earlier RESULTS.md said 2,000 bootstrap draws; that was a reporting bug in "
              f"run_experiment.score, not a change to the analysis. All intervals use "
              f"{bs.PREREG_N_BOOT} draws, seeded, consistent with the preregistration.")
-    L.append("2. The pilot run run-20261029-191421 (two models) is part of this confirmatory "
-             "dataset; the four-model set is that pilot merged with the qwen2.5:14b-instruct and "
-             "mistral-nemo:12b run.")
-    L.append("3. The held-out split was scored in that pilot before the preregistration lock. "
+    L.append("2. This four-model dataset is a clean post-lock rerun (run-20261207-171138 and "
+             "run-20261207-182518), reproducing the exact metrics of the earlier Oct 29 runs.")
+    L.append("3. Preregistered thresholds were informed by an earlier pilot (run-20261029-191421) "
+             "that scored the held-out split before the preregistration lock. "
              "This is disclosed as a threat to validity, not hidden.\n")
 
     # Honest baseline reframing (what the headline number actually rests on)

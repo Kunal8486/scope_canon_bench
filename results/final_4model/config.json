@@ -1,25 +1,25 @@
 {
   "run_id": "final_4model",
   "merged_from": [
-    "run-20261029-191421",
-    "run-20261029-205135"
+    "run-20261207-171138",
+    "run-20261207-182518"
   ],
   "sources": [
     {
-      "run_dir": "run-20261029-191421",
+      "run_dir": "run-20261207-171138",
       "events_added": 4176,
-      "trace_sha256": "557ceea85b167783a2e9e6169aecc45589fc0729d13853a9b829e4aaaa374601",
+      "trace_sha256": "9fe69193d52bcdff95d22439b5b7b0892df070d4bb5de375425ee164ec38d9eb",
       "config_reconstructed": false
     },
     {
-      "run_dir": "run-20261029-205135",
+      "run_dir": "run-20261207-182518",
       "events_added": 4122,
-      "trace_sha256": "e74472830ea4393e6a71bda6d8d3de137517b2bcbb58605b7b2b877da0fd845f",
+      "trace_sha256": "b13290e04955c397b451da7f294cf8fe007d707597420c72b3e1612b5288505a",
       "config_reconstructed": false
     }
   ],
-  "merged_trace_sha256": "7527d87475b7aa38250a36900452c34f93b2fc136b3d840cc4564fe59836f399",
-  "git_commit": "999ba3cfe1dd68939a3d5536772936868a5a1418",
+  "merged_trace_sha256": "a2a12434fa7bcb0d95a07e6f68d1049bef4f15ba7c530c8f434ca361b7318339",
+  "git_commit": "501005b3e0b82f2819443f22a8857c629da40591",
   "preregistration_sha256": "23f3f450f4b18887322f3155bdff57d2743e4e5e3ffd87ecf70b532e4e122752",
   "note": "Merged traces only. The canonical report is produced by scope_canon.analysis.confirmatory_report, which this tool does not run."
 }

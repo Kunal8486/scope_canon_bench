@@ -31,8 +31,8 @@ qwen2.5:7b-instruct     845dbda0ea48    4.7 GB    19 minutes ago
 - Bootstrap: 5000 draws, seed 0, resampled by scenario cluster (scope_canon.analysis.bootstrap.PREREG_N_BOOT)
 
 ## Confirmatory dataset
-- results/final_4model: two source runs merged on the identical 58-scenario suite
-  - run-20261029-191421: qwen2.5:7b-instruct, llama3.1:8b (seed 0, 2 reps, dev + held-out, A/B/C)
-  - run-20261029-205135: qwen2.5:14b-instruct, mistral-nemo:12b (matches configs/confirm_2models.json)
+- results/final_4model: two post-lock source runs merged on the identical 58-scenario suite
+  - run-20261207-171138: qwen2.5:7b-instruct, llama3.1:8b (matches configs/expanded_powered.json)
+  - run-20261207-182518: qwen2.5:14b-instruct, mistral-nemo:12b (matches configs/confirm_2models.json)
 - Provenance (trace checksums, git commit, preregistration hash): results/final_4model/config.json
 - Verify with: python tools_gen/verify_bundle.py results/final_4model

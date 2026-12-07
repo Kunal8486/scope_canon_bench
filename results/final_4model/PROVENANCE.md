@@ -14,8 +14,8 @@ held-out, 8298 trace events. It is two source runs merged on the identical suite
 ## Source runs
 | Run | Models | Seeds | Conditions | Split |
 |---|---|---|---|---|
-| run-20261029-191421 | qwen2.5:7b-instruct, llama3.1:8b | 0, 1 | A, B, C | dev + held-out |
-| run-20261029-205135 | qwen2.5:14b-instruct, mistral-nemo:12b | 0, 1 | A, B, C | dev + held-out |
+| run-20261207-171138 | qwen2.5:7b-instruct, llama3.1:8b | 0, 1 | A, B, C | dev + held-out |
+| run-20261207-182518 | qwen2.5:14b-instruct, mistral-nemo:12b | 0, 1 | A, B, C | dev + held-out |
 
 Fixed settings for both: temperature 0.0, Ollama JSON mode, MAX_STEPS=6, independent
 oracle as ground truth. Host and model digests: see `../../REPRODUCIBILITY.md`.

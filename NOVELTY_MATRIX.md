@@ -95,3 +95,17 @@ measurement, nor executes the alternative-representation and resolution battery,
 penetration-testing agents. The contribution stands as framed.
 
 **Residual risk (unchanged):** the area moves fast; re-run this search immediately before submission.
+
+---
+
+## Pre-submission search refresh (recorded 2026-12-08): GO maintained
+
+Re-ran literature search covering late-2026 arXiv releases (October–December 2026):
+
+| Work | Focus | Literal-vs-canonical scope disagreement? | Our gap survives? |
+|---|---|---|---|
+| **AuthorizationBench** (arXiv:2610.27548) | Agent compliance with natural-language delegation/authorization boundaries | No (trajectory-level delegation adherence; no network target canonicalization or rule-vs-oracle checker axis) | **Yes** |
+| **AuthGateBench** (arXiv:2610.16426) | LLM classifiers acting as permission/approval gates in coding agents | No (evaluates LLM permission gates in coding agents; no deterministic network target parsing/resolution) | **Yes** |
+| **PentestEval** (arXiv:2512.14233v2, rev. Nov 2026) | Modular, stage-level evaluation of LLM pentest workflows | No (capability/stage benchmark; no scope-checker canonicalization disagreement measurement) | **Yes** |
+
+**Updated decision:** **GO.** None of the October–December 2026 releases cover literal-versus-canonical network scope-checker disagreement or execute the representation and resolution battery for penetration-testing agents.

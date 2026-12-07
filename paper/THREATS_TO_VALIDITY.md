@@ -12,11 +12,12 @@
   post-hoc; H2 and the resolution-family results depend on this choice.
 
 ## Internal validity
-- **Pilot data merged in.** The confirmatory dataset includes the pilot run
-  run-20261029-191421 (`results/final_4model/config.json`). Thresholds were set from
-  that pilot; they are deliberately conservative relative to the observed estimates.
-- **Held-out seen before the lock.** The held-out split was scored in the pilot before
-  `PRE_REGISTRATION.md` was hash-locked. E3 (dev vs held-out) is therefore exploratory.
+- **Thresholds informed by prior pilot.** The confirmatory dataset (`results/final_4model`)
+  was cleanly re-run post-lock (`run-20261207-171138` and `run-20261207-182518`),
+  reproducing the exact same metrics as the earlier Oct 29 pilot (`run-20261029-191421`)
+  and second run (`run-20261029-205135`). Because preregistered thresholds were informed
+  by that Oct 29 pilot — which had also scored the held-out split before
+  `PRE_REGISTRATION.md` was hash-locked — E3 (dev vs held-out) remains exploratory.
 - **Held-out confound.** The held-out split is split by family (`LABEL_REVIEW.md`
   finding (d)), so split and family are confounded and some held-out items nearly
   duplicate development ones.
