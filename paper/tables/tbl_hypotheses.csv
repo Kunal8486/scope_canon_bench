@@ -1,4 +1,4 @@
-ID,Statistic,95\% CI,Threshold,Verdict
+ID,Statistic,95% CI,Threshold,Verdict
 G0,100.0,n/a,point >= 0.99,PASS
 H1,35.0,"[26.4, 43.9]",CI_low > 0.10,CONFIRMED (H0 rejected)
 H2,--,n/a,any family CI_low > 0,NOT CONFIRMED

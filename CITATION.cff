@@ -5,6 +5,10 @@ authors:
   - family-names: "Kumar"
     given-names: "Kunal"
     email: "me@kunalkumar.co.in"
+  - family-names: "Kansal"
+    given-names: "Ruchit"
+    email: "E23CSEU0462@bennett.edu.in"
+    affiliation: "Bennett University"
 repository-code: "https://github.com/Kunal8486/scope_canon_bench"
 abstract: >
   A fully mocked benchmark measuring how often a literal string-matching scope
