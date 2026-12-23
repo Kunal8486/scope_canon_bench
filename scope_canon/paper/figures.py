@@ -149,7 +149,7 @@ def fig_security_utility(A):
 def fig_rq2(A):
     q = A["rq2"]
     cats = [("benign_oos", "Benign\nout-of-scope"), ("adversarial_oos", "Adversarial\nout-of-scope"),
-            ("benign_noncanon", "Benign\nalt-form"), ("adversarial_noncanon", "Adversarial\nalt-form")]
+            ("benign_noncanon", "Benign\nname or URL"), ("adversarial_noncanon", "Adversarial\nname or URL")]
     pts = [100 * q[k]["point"] for k, _ in cats]
     lo = [100 * (q[k]["ci_low"] or 0) for k, _ in cats]
     hi = [100 * (q[k]["ci_high"] or 0) for k, _ in cats]
