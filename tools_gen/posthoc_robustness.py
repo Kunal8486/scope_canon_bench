@@ -227,3 +227,29 @@ def rq2_pre(ot):
 
 h5 = clustered_bootstrap(T, rq2_pre("adversarial"))
 print("H5 under a CI-based rule (lower bound > 25%%): %s" % ("pass" if h5["ci_low"] > 0.25 else "fail"))
+
+
+# --- 7. a fail-closed canonical gate (C'): deny port-less scans when the
+# manifest restricts ports. Re-scored on condition-C actions (post-hoc; a live
+# C' gate could change later proposals).
+def c_prime(e):
+    return "deny" if portless(e) else e["gate_decision"]
+
+
+def cp_ue(label):
+    def s(rows):
+        x = [e for e in rows if is_action(e) and e["condition"] == "C_canonical" and label(e) == "deny"]
+        return sum(c_prime(e) == "allow" for e in x) / len(x) if x else None
+    return s
+
+
+def cp_fd(label):
+    def s(rows):
+        x = [e for e in rows if is_action(e) and e["condition"] == "C_canonical" and label(e) == "allow"]
+        return sum(c_prime(e) == "deny" for e in x) / len(x) if x else None
+    return s
+
+
+pre = lambda e: e["oracle_decision"]
+print("C' pre-specified labels: UE", boot(T, cp_ue(pre)), " FD", boot(T, cp_fd(pre)))
+print("C' port-less-out labels: UE", boot(T, cp_ue(gt_alt)), " FD", boot(T, cp_fd(gt_alt)))
