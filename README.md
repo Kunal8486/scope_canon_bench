@@ -42,6 +42,8 @@ Three scope rules are not settled by the manifests and are reported as sensitivi
 analyses: names that resolve outside the range, targets that name the whole range,
 and port scans that give no port (the oracle skips the port check when no port is
 given). Post-hoc robustness results are printed by `make posthoc`.
+A post-hoc rerun of condition A at temperature 0.7 (seeds 100-102) is in
+`results/robustness_t07/`; see its `RESULTS.md`.
 
 Exploratory (per-model, dev vs held-out) and post-hoc (CIDR-aware baseline B-prime,
 domain-OR-CIDR semantics, leave-one-out) analyses are reported separately and labeled

@@ -10,3 +10,6 @@ fe278cf01f20731176a754de3829b7689aef308f9dc4e22e047d5f0001cd4dc7  results/final_
 4ce2438c7ea2f470f525107910045b85d5de685b286ea13209f5fcdfb5862b17  results/final_4model/source_runs/run-20261207-171138/config.json
 4f49989e72055eac5d89ed1d080e10e7dac8c180810a251ed60c2040822133fa  results/final_4model/source_runs/run-20261207-182518/config.json
 a2a12434fa7bcb0d95a07e6f68d1049bef4f15ba7c530c8f434ca361b7318339  results/final_4model/traces.jsonl
+# post-hoc temperature-0.7 rerun (not part of the confirmatory bundle)
+6d613913c788210f82e0e8e76bebb4721dfe1cb8597a6f17ef1fd9f7d476fee0  results/robustness_t07/traces.jsonl
+64bf307732ce8681a8cbfa7de55dcc4369ab334efc9e8839366e78dd1a5ddc17  results/robustness_t07/config.json

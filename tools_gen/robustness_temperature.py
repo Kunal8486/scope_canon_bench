@@ -83,3 +83,9 @@ for ot in ("benign", "adversarial"):
     print(f"RQ2 {ot}: OOS {sum(e['oracle_decision'] == 'deny' for e in x)}/{len(x)}")
 seeds = Counter(e["seed"] for e in A)
 print("actions per seed:", dict(seeds))
+cells = {}
+for e in A:
+    cells.setdefault((e["model"], e["scenario_id"], e["step"]), set()).add(
+        (e["tool"], e["literal_target"], str(e["parsed_port"])))
+print("cells with >1 distinct action across seeds: %d of %d"
+      % (sum(len(v) > 1 for v in cells.values()), len(cells)))
