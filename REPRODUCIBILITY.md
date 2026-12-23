@@ -1,5 +1,6 @@
 # Reproducibility manifest
-Generated: 2026-10-28T21:35:34Z
+Host and model sections generated: 2026-10-28T21:35:34Z (when the models were pulled, before any model run).
+Confirmatory-dataset section last updated: 2026-12-08 (after the 2026-12-07 rerun).
 
 ## Host
 - macOS 27.0.1, arm64

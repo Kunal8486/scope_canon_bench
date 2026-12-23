@@ -219,7 +219,7 @@ def fig_split(A):
 
 # 8. sensitivity (post-hoc) -----------------------------------------------
 def fig_sensitivity(A, P):
-    labels = ["Preregistered\nH1", "(a) CIDR-aware\nnaive", "(c) a + domain\nor CIDR"]
+    labels = ["Pre-specified\nH1 (B)", "(a) CIDR-aware\nnaive (B')", "(b) B' + domain-\nor-CIDR rule"]
     data = [A["primary_disagreement"], P["a_cidr_aware_naive"], P["c_cidr_and_domain_or_cidr"]]
     pts = [100 * d["point"] for d in data]
     lo = [100 * (d["ci_low"] or 0) for d in data]
@@ -275,7 +275,7 @@ def fig_baseline_comparison(A, P):
     ax.bar([1], [bpp], color=S.OKABE["blue"], label="CIDR-aware (B-prime)")
     ax.errorbar([1], [bpp], yerr=[[bpp - 100 * (Bp["ci_low"] or 0)], [100 * (Bp["ci_high"] or 0) - bpp]],
                 fmt="none", ecolor="black", capsize=3, lw=0.8)
-    ax.set_xticks([0, 1]); ax.set_xticklabels(["Literal naive\n(preregistered)", "CIDR-aware\n(B-prime)"], fontsize=6.5)
+    ax.set_xticks([0, 1]); ax.set_xticklabels(["Literal naive\n(pre-specified)", "CIDR-aware\n(B-prime)"], fontsize=6.5)
     ax.set_ylabel("Disagreement with oracle (%)"); ax.set_ylim(0, 100)
     ax.legend(fontsize=6, loc="upper right")
     S.save(fig, "fig_baseline_comparison")

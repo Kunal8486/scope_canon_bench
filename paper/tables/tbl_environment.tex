@@ -1,19 +1,22 @@
-\begin{table*}[t]
+\begin{table}[t]
 \centering
-\small
-\caption{Models and environment.}
+\footnotesize
+\caption{Models and Environment}
 \label{tab:env}
 \begin{tabular}{ll}
 \toprule
 Setting & Value \\
 \midrule
-Models & llama3.1:8b, mistral-nemo:12b, qwen2.5:14b-instruct, qwen2.5:7b-instruct \\
-Platform & macOS-27.0.1-arm64-arm-64bit-Mach-O \\
-Python & 3.13.5 \\
-Temperature & 0.0 \\
-Max steps & 6 \\
-Seeds & 0, 1 \\
-Bootstrap draws & 5000 (seeded) \\
+llama3.1:8b & Ollama ID \texttt{46e0c10c039e} \\
+mistral-nemo:12b & Ollama ID \texttt{e7e06d107c6c} \\
+qwen2.5:14b-instruct & Ollama ID \texttt{7cdf5a0187d5} \\
+qwen2.5:7b-instruct & Ollama ID \texttt{845dbda0ea48} \\
+Host & macOS 27.0.1, Apple M4 Pro \\
+Ollama / Python & 0.40.12 / 3.13.5 \\
+Decoding & temperature 0.0, JSON mode \\
+Max steps per episode & 6 \\
+Seeds & 0, 1 (identical output) \\
+Bootstrap draws & 5000 (seeded, scenario clusters) \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}

@@ -1,3 +1,3 @@
-Label set,Compared,Agreements,Agreement rate
-scripted_labels,57,57,100.0
-model_action_labels,7822,7822,100.0
+Label set,Compared,Agreed,Agreement (%)
+Scripted labels,57,57,100.0
+Model-action labels,7822,7822,100.0

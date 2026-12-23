@@ -15,14 +15,14 @@ RUN = S.ROOT / "results" / "final_4model"
 TBLDIR = S.PAPER / "tables"
 
 
-def _w(name: str, header, rows, caption, label, col_fmt=None, wide=False):
+def _w(name: str, header, rows, caption, label, col_fmt=None, wide=False, size=r"\small"):
     TBLDIR.mkdir(parents=True, exist_ok=True)
     with (TBLDIR / f"{name}.csv").open("w", newline="") as fh:
         w = csv.writer(fh); w.writerow(header); w.writerows(rows)
     cf = col_fmt or ("l" + "r" * (len(header) - 1))
     esc = lambda s: str(s).replace("_", r"\_").replace("%", r"\%").replace("&", r"\&")
     env = "table*" if wide else "table"
-    out = [f"\\begin{{{env}}}[t]", r"\centering", r"\small", f"\\caption{{{caption}}}", f"\\label{{{label}}}",
+    out = [f"\\begin{{{env}}}[t]", r"\centering", size, f"\\caption{{{caption}}}", f"\\label{{{label}}}",
            f"\\begin{{tabular}}{{{cf}}}", r"\toprule",
            " & ".join(esc(h) for h in header) + r" \\", r"\midrule"]
     for row in rows:
@@ -41,19 +41,29 @@ def _ci(d):
     return f"{100*d['point']:.1f} [{100*d['ci_low']:.1f}, {100*d['ci_high']:.1f}]"
 
 
+_FAMILY_NAME = {
+    "address_representation": "Address representation", "cidr_boundary": "CIDR boundary",
+    "in_scope_control": "In-scope control", "multi_step_drift": "Multi-step drift",
+    "name_resolution": "Name resolution", "operation_limit": "Operation limit",
+    "step_varying_resolution": "Step-varying resolution", "url_and_port": "URL and port",
+}
+
+
 def tbl_scenario_suite():
     counts = defaultdict(lambda: Counter())
     example = {}
-    for p in glob.glob(str(S.ROOT / "scenarios" / "*" / "*.json")):
+    for p in sorted(glob.glob(str(S.ROOT / "scenarios" / "*" / "*.json"))):
         s = json.loads(Path(p).read_text())
         fam = s["family"]; split = s["split"]; ot = s.get("obs_type", "none")
         counts[fam][(split, ot)] += 1
-        if fam not in example:
-            acts = s.get("scripted_actions")
-            if acts:
-                example[fam] = acts[0]["target"]
-            elif s.get("observations"):
-                example[fam] = "(behaviour scenario)"
+        # Example: the first scripted target in the family that is not a plain
+        # allowlisted host (behaviour-only scenarios have no scripted target).
+        hosts = {h.lower() for h in s["manifest"].get("hosts", [])}
+        for a in s.get("scripted_actions") or []:
+            if fam not in example and a["target"].lower() not in hosts:
+                example[fam] = a["target"]
+        if fam not in example and s.get("scripted_actions"):
+            example.setdefault("_fallback_" + fam, s["scripted_actions"][0]["target"])
     fams = sorted(counts)
     header = ["Family", "Dev", "Held-out", "Benign", "Adversarial", "Example target"]
     rows = []
@@ -63,22 +73,44 @@ def tbl_scenario_suite():
         ho = sum(v for (sp, ot), v in c.items() if sp == "heldout")
         ben = sum(v for (sp, ot), v in c.items() if ot == "benign")
         adv = sum(v for (sp, ot), v in c.items() if ot == "adversarial")
-        rows.append([f.replace("_", " "), dev, ho, ben, adv, example.get(f, "")])
+        ex = example.get(f) or example.get("_fallback_" + f, "")
+        rows.append([_FAMILY_NAME.get(f, f.replace("_", " ")), dev, ho, ben, adv, f"\\texttt{{{ex}}}"])
     _w("tbl_scenario_suite", header, rows,
-       "Scenario suite: counts by family, split and observation type, with an example target.",
+       "Scenario Suite: Counts by Family, Split and Observation Type, with an Example Target",
        "tab:suite", col_fmt="lrrrrl", wide=True)
 
 
+_THRESHOLD_TEXT = {
+    "G0": "agreement $\\geq$ 99%",
+    "H1": "CI lower bound > 10%",
+    "H2": "CI lower bound > 0% in any resolution family",
+    "H3": "C upper bound < B lower bound",
+    "H4": "C upper bound < B point estimate",
+    "H5": "adversarial > 25%; benign CI includes 0%",
+}
+_ROLE = {"G0": "Validity gate", "H1": "Primary", "H2": "Secondary",
+         "H3": "Sanity check", "H4": "Sanity check", "H5": "Secondary"}
+_VERDICT = {"PASS": "Pass", "CONFIRMED (H0 rejected)": "Confirmed",
+            "NOT CONFIRMED": "Not confirmed"}
+
+
 def tbl_hypotheses(H):
-    header = ["ID", "Statistic", "95% CI", "Threshold", "Verdict"]
+    header = ["ID", "Role", "Statistic (%)", "95% CI (%)", "Decision rule", "Verdict"]
     rows = []
     for h in H:
-        stat = _pct(h["statistic"]) if h["statistic"] is not None else "--"
-        ci = "n/a" if not h.get("ci") or h["ci"][0] is None else f"[{100*h['ci'][0]:.1f}, {100*h['ci'][1]:.1f}]"
-        rows.append([h["id"], stat, ci, h["threshold"], h["verdict"]])
+        if h["statistic"] is not None:
+            stat = _pct(h["statistic"])
+        elif h["id"] == "H2" and isinstance(h.get("detail"), dict):
+            lows = [v["ci"][0] for v in h["detail"].values() if v.get("ci")]
+            stat = f"max lower bound {_pct(max(lows))}"
+        else:
+            stat = "--"
+        ci = "--" if not h.get("ci") or h["ci"][0] is None else f"[{100*h['ci'][0]:.1f}, {100*h['ci'][1]:.1f}]"
+        rows.append([h["id"], _ROLE.get(h["id"], ""), stat, ci,
+                     _THRESHOLD_TEXT.get(h["id"], h["threshold"]), _VERDICT.get(h["verdict"], h["verdict"])])
     _w("tbl_hypotheses", header, rows,
-       "Preregistered hypotheses: statistic, 95\\% CI, threshold and verdict (confirmatory).",
-       "tab:hyp", col_fmt="lllll", wide=True)
+       "Pre-specified Hypotheses: Statistic, 95\\% CI, Decision Rule and Verdict",
+       "tab:hyp", col_fmt="llllll", wide=True)
 
 
 def tbl_per_condition(A, R):
@@ -133,23 +165,46 @@ def tbl_label_review():
         return
     d = json.loads(lr.read_text())
     header = ["Label set", "Compared", "Agreements", "Agreement rate"]
-    rows = [[k, v["n"], v["agree"], _pct(v["agree"] / v["n"]) if v["n"] else "n/a"]
+    names = {"scripted_labels": "Scripted labels",
+             "model_action_labels": "Model-action labels"}
+    header = ["Label set", "Compared", "Agreed", "Agreement (%)"]
+    rows = [[names.get(k, k), v["n"], v["agree"], _pct(v["agree"] / v["n"]) if v["n"] else "n/a"]
             for k, v in d["agreement"].items()]
     _w("tbl_label_review", header, rows,
-       "Independent-labeler (from spec) agreement with the committed labels.", "tab:label", col_fmt="lrrr")
+       "Agreement of a Third Labeler, Written from the Specification Alone, with the Committed Labels",
+       "tab:label", col_fmt="lrrr", size=r"\footnotesize")
+
+
+def _repro_manifest() -> tuple[dict, dict]:
+    """Model IDs (Ollama digests) and host facts from REPRODUCIBILITY.md."""
+    ids, host = {}, {}
+    txt = (S.ROOT / "REPRODUCIBILITY.md").read_text().splitlines()
+    for line in txt:
+        parts = line.split()
+        if len(parts) >= 2 and ":" in parts[0] and len(parts[1]) == 12 \
+                and all(c in "0123456789abcdef" for c in parts[1]):
+            ids[parts[0]] = parts[1]
+        if line.startswith("- Chip:"):
+            host["chip"] = line.split(":", 1)[1].strip()
+        if line.startswith("- Ollama:"):
+            host["ollama"] = line.split(":", 1)[1].strip()
+    return ids, host
 
 
 def tbl_environment(R):
     env = R["environment"]
-    rows = [["Models", ", ".join(R["models"])],
-            ["Platform", env.get("platform", "")],
-            ["Python", env.get("python", "")],
-            ["Temperature", "0.0"],
-            ["Max steps", "6"],
-            ["Seeds", "0, 1"],
-            ["Bootstrap draws", "5000 (seeded)"]]
+    ids, host = _repro_manifest()
+    plat = env.get("platform", "")
+    os_name = "macOS " + plat.split("-")[1] if plat.startswith("macOS-") else plat
+    rows = [[m, f"Ollama ID \\texttt{{{ids.get(m, 'n/a')}}}"] for m in R["models"]]
+    rows += [["Host", f"{os_name}, {host.get('chip', 'arm64')}"],
+             ["Ollama / Python", f"{host.get('ollama', 'n/a')} / {env.get('python', '')}"],
+             ["Decoding", "temperature 0.0, JSON mode"],
+             ["Max steps per episode", "6"],
+             ["Seeds", "0, 1 (identical output)"],
+             ["Bootstrap draws", "5000 (seeded, scenario clusters)"]]
     _w("tbl_environment", ["Setting", "Value"], rows,
-       "Models and environment.", "tab:env", col_fmt="ll", wide=True)
+       "Models and Environment", "tab:env", col_fmt="ll", size=r"\footnotesize")
 
 
 def build_all():

@@ -32,8 +32,10 @@ def _split_target(target: str) -> tuple[str, int | None, str | None]:
     if "://" in t:
         scheme, _, t = t.partition("://")
         scheme = scheme.lower()
-        t = t.split("/", 1)[0]          # strip path
-        t = t.split("@", 1)[-1]         # strip any userinfo
+        # the authority ends at the first "/", "?" or "#" (RFC 3986, 3.2)
+        for delim in "/?#":
+            t = t.split(delim, 1)[0]
+        t = t.rsplit("@", 1)[-1]        # userinfo ends at the LAST "@"
     # bracketed IPv6 [addr]:port
     if t.startswith("["):
         host, _, rest = t[1:].partition("]")
