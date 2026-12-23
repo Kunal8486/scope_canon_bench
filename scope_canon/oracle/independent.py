@@ -10,6 +10,9 @@ and the protocol must not be frozen. Independence is the point, so this file:
   * computes CIDR membership from integer ranges it derives itself
   * uses a hand-written target splitter instead of urllib.urlsplit
 
+It applies the same documented defaults as oracle/canonical.py: a missing port,
+a missing operation or a missing time skips that check.
+
 IPv6 is validated via ipaddress (hand-rolling IPv6 would add bug surface, not
 remove it); the IPv4 path, which carries all the representation families, is
 fully independent.

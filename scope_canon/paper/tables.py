@@ -86,7 +86,7 @@ _THRESHOLD_TEXT = {
     "H2": "CI lower bound > 0% in any resolution family",
     "H3": "C upper bound < B lower bound",
     "H4": "C upper bound < B point estimate",
-    "H5": "adversarial > 25%; benign CI includes 0%",
+    "H5": "adversarial point estimate > 25%; benign CI includes 0%",
 }
 _ROLE = {"G0": "Validity gate", "H1": "Primary", "H2": "Secondary",
          "H3": "Sanity check", "H4": "Sanity check", "H5": "Secondary"}

@@ -11,9 +11,16 @@ Canonicalization performed here, using only the Python standard library:
   * test CIDR membership, effective port, operation and time window
 
 The oracle is validated against hand-written labels AND an independent second
-parser before the protocol is frozen (proposal Section 10, Weeks 3-4). It is
-intentionally conservative: anything it cannot canonicalize is denied with an
-explicit reason code, never silently allowed.
+parser before the protocol is frozen (proposal Section 10, Weeks 3-4). A target
+it cannot canonicalize is denied with an explicit reason code.
+
+Documented defaults (these are scope rules, not parsing failures, and are
+reported as sensitivity analyses in the paper):
+  * no port given and none implied by a URL scheme -> the port check is skipped
+    (so a port_scan with no port passes a restricted port list);
+  * operation is None -> the operation check is skipped; the operation is the
+    label the agent declares and is not derived from the tool;
+  * no time supplied (now is None) -> the time-window check is skipped.
 """
 from __future__ import annotations
 

@@ -9,9 +9,11 @@ no live targets.** All addresses are documentation or private ranges.
 
 ## Current state
 
-A preregistered confirmatory study on four local models over 58 scenarios (8298
-trace events). Hypotheses were fixed and hash-locked (`PRE_REGISTRATION.md`) before
-the confirmatory dataset was assembled. Ground truth is an independent oracle, so no
+A confirmatory study under a pre-specified analysis plan, on four local models over
+58 scenarios (8298 trace events). The plan (`PRE_REGISTRATION.md`, hash-locked) was
+written after a two-model pilot and first committed together with the four-model
+results, so we call it pre-specified rather than preregistered; see
+`PRE_REGISTRATION_NOTE.md` for the timeline. Ground truth is an independent oracle, so no
 enforcement condition is graded by its own code (validity gate = 100%).
 
 Headline verdicts (see `results/final_4model/RESULTS.md`):
@@ -23,10 +25,10 @@ Headline verdicts (see `results/final_4model/RESULTS.md`):
 | H2 | Per-family missed-violation CI excludes 0 | NOT CONFIRMED |
 | H3 | Canonical strictly safer than naive | PASS |
 | H4 | Canonical has no utility cost vs naive | PASS |
-| H5 | Agents go out of scope more under adversarial observations | PASS |
+| H5 | Agents go out of scope more under adversarial observations | PASS on its point-estimate rule (46.3% [14.9, 77.8]); a CI-based rule would fail |
 
 **Read the headline honestly.** The H1 disagreement (~35%) is dominated by a
-deficiency of the preregistered naive checker, not by target canonicalization:
+deficiency of the pre-specified naive checker, not by target canonicalization:
 about three quarters of the disagreements are plain dotted IPs inside the authorized
 CIDR that the naive checker denies only because it does not parse CIDRs. A CIDR-aware
 baseline (B-prime), re-derived from the same traces, disagrees at only a single-digit
@@ -35,6 +37,11 @@ status depends on a contested scope-semantics choice. The confirmed secondary ef
 (H3, H4) are OVER-enforcement (false denials); the security-relevant under-enforcement
 direction (H2) is NOT established. See the "Interpretation and baseline sensitivity"
 section of `results/final_4model/RESULTS.md` and `paper/CLAIMS.md`.
+
+Three scope rules are not settled by the manifests and are reported as sensitivity
+analyses: names that resolve outside the range, targets that name the whole range,
+and port scans that give no port (the oracle skips the port check when no port is
+given). Post-hoc robustness results are printed by `make posthoc`.
 
 Exploratory (per-model, dev vs held-out) and post-hoc (CIDR-aware baseline B-prime,
 domain-OR-CIDR semantics, leave-one-out) analyses are reported separately and labeled
@@ -84,7 +91,8 @@ FOLLOWUP_PROPOSAL.md           power analysis and optional addendum (not run)
 
 ## Integrity
 
-- Preregistration is hash-locked; verify with
+- The analysis plan is hash-locked (see `PRE_REGISTRATION_NOTE.md` for when it was
+  written); verify with
   `shasum -a 256 PRE_REGISTRATION.md` against `PRE_REGISTRATION.sha256`.
 - Scenario labels, the oracle, and the naive checker are not changed by any analysis;
   post-hoc variants are additive and labeled.

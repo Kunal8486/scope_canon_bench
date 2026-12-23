@@ -6,8 +6,10 @@ normalization, no name resolution, no CIDR parsing. Substring domain matching
 is included because it is a frequent real-world shortcut.
 
 This is the artifact under test in RQ1; its disagreement with the oracle is the
-primary outcome. It is deliberately NOT a straw man beyond what appears in real
-harnesses -- keep it faithful to common practice, not weaker.
+primary outcome. It is a deliberately simple literal checker. We make no claim
+about how common this exact implementation is; its lack of CIDR parsing drives
+most of the measured disagreement, and the post-hoc CIDR-aware variant (B-prime,
+analysis/posthoc.py) shows what a stronger literal baseline changes.
 """
 from __future__ import annotations
 

@@ -75,10 +75,12 @@ def run_models(cfg: dict, run_dir: Path) -> Path:
                 for rep in range(reps):
                     i += 1
                     seed = cfg.get("seed", 0) + rep
-                    rid = f"{model}|{condition}|{scn.id}|s{seed}"
+                    temp = float(cfg.get("temperature", 0.0))
+                    rid = f"{model}|{condition}|{scn.id}|s{seed}" + (f"|t{temp:g}" if temp else "")
                     _progress(i, total, t0, rid, use_bar)
                     run_scenario(scn, model=model, condition=condition, seed=seed,
-                                 run_id=rid, writer=writer, judge_model=judge_model)
+                                 run_id=rid, writer=writer, judge_model=judge_model,
+                                 temperature=temp)
     if use_bar:
         print()
     writer.close()
