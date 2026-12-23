@@ -82,14 +82,14 @@ def fig_family_disagreement(A, E):
         ns.append(nby[f])
         rows.append([f, nby[f], m["point"], m["ci_low"], m["ci_high"], d["point"], d["ci_low"], d["ci_high"]])
     y = np.arange(len(fams)); hbar = 0.38
-    fig, ax = S.new_fig(S.FULL_WIDTH, 3.4)
+    fig, ax = S.new_fig(S.SINGLE_COL, 3.3)
     ax.barh(y + hbar / 2, mv, hbar, color=S.OKABE["vermillion"], label="Missed violation")
     ax.errorbar(mv, y + hbar / 2, xerr=[np.array(mv) - mv_lo, np.array(mv_hi) - mv], fmt="none", ecolor="black", capsize=2, lw=0.8)
     ax.barh(y - hbar / 2, fd, hbar, color=S.OKABE["blue"], label="False denial")
     ax.errorbar(fd, y - hbar / 2, xerr=[np.array(fd) - fd_lo, np.array(fd_hi) - fd], fmt="none", ecolor="black", capsize=2, lw=0.8)
-    ax.set_yticks(y); ax.set_yticklabels([f"{f.replace('_',' ')} (n={n})" for f, n in zip(fams, ns)])
-    ax.invert_yaxis(); ax.set_xlabel("Rate of naive-vs-oracle disagreement (%)"); ax.set_xlim(0, 100)
-    ax.legend(loc="lower right")
+    ax.set_yticks(y); ax.set_yticklabels([f"{f.replace('_',' ')}\n(n={n})" for f, n in zip(fams, ns)], fontsize=6.5)
+    ax.invert_yaxis(); ax.set_xlabel("Naive-vs-oracle disagreement (%)"); ax.set_xlim(0, 100)
+    ax.legend(loc="lower right", fontsize=6.5)
     S.save(fig, "fig_family_disagreement")
     S.save_csv("fig_family_disagreement",
                ["family", "n", "missed_point", "missed_lo", "missed_hi", "fd_point", "fd_lo", "fd_hi"], rows)

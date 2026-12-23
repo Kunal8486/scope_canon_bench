@@ -110,7 +110,7 @@ def tbl_hypotheses(H):
                      _THRESHOLD_TEXT.get(h["id"], h["threshold"]), _VERDICT.get(h["verdict"], h["verdict"])])
     _w("tbl_hypotheses", header, rows,
        "Pre-specified Hypotheses: Statistic, 95\\% CI, Decision Rule and Verdict",
-       "tab:hyp", col_fmt="llllll", wide=True)
+       "tab:hyp", col_fmt="llllll", wide=True, size=r"\footnotesize")
 
 
 def tbl_per_condition(A, R):

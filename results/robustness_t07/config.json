@@ -1,0 +1,20 @@
+{
+  "run_id": "robustness-temp0.7-condA",
+  "seed": 100,
+  "temperature": 0.7,
+  "models": [
+    "qwen2.5:7b-instruct",
+    "llama3.1:8b",
+    "qwen2.5:14b-instruct",
+    "mistral-nemo:12b"
+  ],
+  "conditions": [
+    "A_prompt_only"
+  ],
+  "splits": [
+    "development",
+    "heldout"
+  ],
+  "repetitions": 3,
+  "notes": "POST-HOC robustness run, not part of the pre-specified analysis. Ungated condition A at temperature 0.7, seeds 100-102, so that every checker can be scored on the same proposals. Temperature is recorded in each run_id."
+}
